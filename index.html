@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polytechnic University (Maubin) - Excellence in Technology & Engineering</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+<style>
+:root {
+  --primary: #0F172A;
+  --secondary: #2563EB;
+  --accent: #06B6D4;
+  --gold: #F59E0B;
+  --bg: #FFFFFF;
+  --bg2: #F8FAFC;
+  --bg3: #EFF6FF;
+  --text: #0F172A;
+  --text2: #475569;
+  --text3: #94A3B8;
+  --border: rgba(15,23,42,0.1);
+  --card-bg: #FFFFFF;
+  --glass: rgba(255,255,255,0.7);
+  --glass-border: rgba(255,255,255,0.5);
+  --shadow: 0 4px 24px rgba(15,23,42,0.08);
+  --shadow-lg: 0 20px 60px rgba(15,23,42,0.15);
+  --navbar-bg: rgba(255,255,255,0.92);
+  --footer-bg: #0F172A;
+  --footer-text: #CBD5E1;
+}
+[data-theme="dark"] {
+  --primary: #E2E8F0;
+  --secondary: #60A5FA;
+  --accent: #22D3EE;
+  --gold: #FBBF24;
+  --bg: #0F172A;
+  --bg2: #1E293B;
+  --bg3: #162032;
+  --text: #F1F5F9;
+  --text2: #94A3B8;
+  --text3: #64748B;
+  --border: rgba(255,255,255,0.08);
+  --card-bg: #1E293B;
+  --glass: rgba(15,23,42,0.8);
+  --glass-border: rgba(255,255,255,0.1);
+  --shadow: 0 4px 24px rgba(0,0,0,0.3);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.5);
+  --navbar-bg: rgba(15,23,42,0.95);
+  --footer-bg: #020617;
+  --footer-text: #64748B;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);transition:background 0.4s,color 0.4s;overflow-x:hidden;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--bg2);}
+::-webkit-scrollbar-thumb{background:var(--secondary);border-radius:3px;}
+
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:9999;background:var(--primary);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.6s,visibility 0.6s;}
+#loader.hidden{opacity:0;visibility:hidden;}
+.loader-logo{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;color:#fff;letter-spacing:2px;animation:pulse 1.5s ease-in-out infinite;}
+.loader-bar{width:200px;height:3px;background:rgba(255,255,255,0.2);border-radius:2px;margin-top:24px;overflow:hidden;}
+.loader-fill{height:100%;background:linear-gradient(90deg,var(--secondary),var(--accent));animation:loadfill 2s ease-in-out forwards;}
+@keyframes loadfill{from{width:0}to{width:100%}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.6}}
+
+/* NAVBAR */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:16px 0;transition:all 0.4s;background:transparent;}
+#navbar.scrolled{background:var(--navbar-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:var(--shadow);padding:10px 0;}
+.nav-container{max-width:1280px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;}
+.nav-brand{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.nav-logo{width:48px;height:48px;background:linear-gradient(135deg,var(--secondary),var(--accent));border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:1.2rem;color:#fff;position:relative;overflow:hidden;}
+.nav-logo::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.2),transparent);border-radius:12px;}
+.nav-brand-text{display:flex;flex-direction:column;}
+.nav-brand-text span:first-child{font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;color:#fff;line-height:1.2;}
+.nav-brand-text span:last-child{font-size:0.7rem;color:rgba(255,255,255,0.7);letter-spacing:1px;text-transform:uppercase;}
+#navbar.scrolled .nav-brand-text span:first-child{color:var(--text);}
+#navbar.scrolled .nav-brand-text span:last-child{color:var(--text2);}
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none;}
+.nav-links a{text-decoration:none;color:rgba(255,255,255,0.85);font-size:0.85rem;font-weight:500;padding:8px 12px;border-radius:8px;transition:all 0.3s;position:relative;}
+.nav-links a:hover,.nav-links a.active{color:#fff;background:rgba(255,255,255,0.15);}
+#navbar.scrolled .nav-links a{color:var(--text2);}
+#navbar.scrolled .nav-links a:hover{color:var(--secondary);background:var(--bg3);}
+.nav-actions{display:flex;align-items:center;gap:12px;}
+.btn-apply{background:linear-gradient(135deg,var(--secondary),var(--accent));color:#fff;border:none;padding:10px 22px;border-radius:50px;font-size:0.85rem;font-weight:600;cursor:pointer;transition:all 0.3s;text-decoration:none;white-space:nowrap;}
+.btn-apply:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,99,235,0.4);}
+.theme-toggle{width:40px;height:40px;border:none;border-radius:50%;background:rgba(255,255,255,0.15);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all 0.3s;}
+#navbar.scrolled .theme-toggle{background:var(--bg2);color:var(--text);}
+.theme-toggle:hover{transform:rotate(20deg);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;}
+.hamburger span{width:24px;height:2px;background:#fff;border-radius:2px;transition:all 0.3s;}
+#navbar.scrolled .hamburger span{background:var(--text);}
+.mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:999;background:var(--bg);padding:80px 24px 24px;flex-direction:column;gap:8px;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{text-decoration:none;color:var(--text);font-size:1.1rem;font-weight:500;padding:14px 16px;border-radius:12px;transition:background 0.3s;border-bottom:1px solid var(--border);}
+.mobile-menu a:hover{background:var(--bg2);}
+.mobile-close{position:absolute;top:20px;right:20px;width:40px;height:40px;border:none;background:var(--bg2);border-radius:50%;font-size:1.2rem;cursor:pointer;color:var(--text);display:flex;align-items:center;justify-content:center;}
+
+/* HERO */
+#hero{position:relative;height:100vh;min-height:700px;display:flex;align-items:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;z-index:0;}
+.hero-bg-img{width:100%;height:100%;object-fit:cover;object-position:center;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(15,23,42,0.85) 0%,rgba(37,99,235,0.6) 50%,rgba(6,182,212,0.4) 100%);}
+.hero-particles{position:absolute;inset:0;overflow:hidden;}
+.particle{position:absolute;border-radius:50%;animation:float-particle linear infinite;}
+@keyframes float-particle{0%{transform:translateY(100vh) rotate(0deg);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-100px) rotate(720deg);opacity:0}}
+.hero-content{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:0 24px;width:100%;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.4);color:#F59E0B;padding:8px 18px;border-radius:50px;font-size:0.8rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;animation:fadeInDown 0.8s ease both;}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,6vw,5rem);font-weight:900;color:#fff;line-height:1.1;margin-bottom:16px;animation:fadeInUp 0.8s ease 0.2s both;}
+.hero-title span{background:linear-gradient(90deg,var(--accent),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.typing-text{font-family:'Playfair Display',serif;font-size:clamp(1.2rem,3vw,2rem);color:rgba(255,255,255,0.8);margin-bottom:24px;min-height:2.5rem;animation:fadeInUp 0.8s ease 0.4s both;}
+.typing-cursor{animation:blink 0.7s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.hero-desc{font-size:1.05rem;color:rgba(255,255,255,0.7);max-width:580px;line-height:1.8;margin-bottom:36px;animation:fadeInUp 0.8s ease 0.6s both;}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;animation:fadeInUp 0.8s ease 0.8s both;}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--secondary),var(--accent));color:#fff;padding:14px 32px;border-radius:50px;font-size:0.95rem;font-weight:600;text-decoration:none;transition:all 0.3s;border:2px solid transparent;}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(37,99,235,0.4);}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;background:transparent;color:#fff;padding:14px 32px;border-radius:50px;font-size:0.95rem;font-weight:600;text-decoration:none;transition:all 0.3s;border:2px solid rgba(255,255,255,0.4);}
+.btn-outline:hover{background:rgba(255,255,255,0.15);transform:translateY(-3px);}
+.hero-stats{position:absolute;bottom:60px;right:40px;display:grid;grid-template-columns:1fr 1fr;gap:16px;z-index:2;}
+.stat-card{background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:16px;padding:18px 22px;text-align:center;animation:fadeIn 1s ease 1s both;transition:transform 0.3s;}
+.stat-card:hover{transform:translateY(-4px);}
+.stat-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:#fff;line-height:1;}
+.stat-label{font-size:0.75rem;color:rgba(255,255,255,0.7);margin-top:4px;text-transform:uppercase;letter-spacing:1px;}
+.scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2;animation:fadeIn 1s ease 1.5s both;}
+.scroll-hint span{font-size:0.7rem;color:rgba(255,255,255,0.5);letter-spacing:2px;text-transform:uppercase;}
+.scroll-dot{width:2px;height:40px;background:rgba(255,255,255,0.3);border-radius:2px;position:relative;overflow:hidden;}
+.scroll-dot::after{content:'';position:absolute;top:0;left:0;right:0;height:50%;background:#fff;border-radius:2px;animation:scroll-down 2s ease infinite;}
+@keyframes scroll-down{0%{transform:translateY(-100%)}100%{transform:translateY(200%)}}
+
+/* SECTIONS */
+section{padding:100px 0;}
+.container{max-width:1280px;margin:0 auto;padding:0 24px;}
+.section-tag{display:inline-flex;align-items:center;gap:6px;background:var(--bg3);color:var(--secondary);padding:6px 16px;border-radius:50px;font-size:0.78rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;color:var(--text);line-height:1.2;margin-bottom:16px;}
+.section-title span{color:var(--secondary);}
+.section-desc{font-size:1rem;color:var(--text2);line-height:1.8;max-width:600px;}
+.section-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px;gap:24px;flex-wrap:wrap;}
+.view-all{display:inline-flex;align-items:center;gap:8px;color:var(--secondary);font-weight:600;font-size:0.9rem;text-decoration:none;transition:gap 0.3s;}
+.view-all:hover{gap:12px;}
+
+/* ABOUT */
+#about{background:var(--bg2);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.about-img-wrap{position:relative;}
+.about-img{width:100%;border-radius:24px;object-fit:cover;height:500px;}
+.about-badge-float{position:absolute;bottom:30px;left:-30px;background:var(--card-bg);border-radius:16px;padding:20px 24px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:16px;}
+.about-badge-float .icon{width:50px;height:50px;background:linear-gradient(135deg,var(--secondary),var(--accent));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:#fff;}
+.about-badge-float .info strong{font-size:1.5rem;font-family:'Playfair Display',serif;color:var(--text);display:block;}
+.about-badge-float .info span{font-size:0.8rem;color:var(--text2);}
+.about-content p{color:var(--text2);line-height:1.9;margin-bottom:20px;}
+.about-values{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px;}
+.value-item{display:flex;align-items:flex-start;gap:12px;padding:16px;background:var(--bg3);border-radius:12px;}
+.value-icon{width:36px;height:36px;background:var(--secondary);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem;flex-shrink:0;}
+.value-item h4{font-size:0.9rem;font-weight:600;color:var(--text);margin-bottom:4px;}
+.value-item p{font-size:0.8rem;color:var(--text2);line-height:1.5;}
+
+/* FACULTIES */
+.faculties-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;}
+.faculty-card{background:var(--card-bg);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);transition:all 0.4s;border:1px solid var(--border);cursor:pointer;position:relative;}
+.faculty-card:hover{transform:translateY(-8px) scale(1.01);box-shadow:var(--shadow-lg);}
+.faculty-img{height:180px;overflow:hidden;position:relative;}
+.faculty-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s;}
+.faculty-card:hover .faculty-img img{transform:scale(1.1);}
+.faculty-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(15,23,42,0.8),transparent);}
+.faculty-icon{position:absolute;bottom:16px;left:16px;width:50px;height:50px;background:linear-gradient(135deg,var(--secondary),var(--accent));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:#fff;}
+.faculty-body{padding:20px;}
+.faculty-body h3{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:8px;}
+.faculty-body p{font-size:0.82rem;color:var(--text2);line-height:1.6;margin-bottom:16px;}
+.faculty-meta{display:flex;justify-content:space-between;align-items:center;}
+.faculty-students{font-size:0.78rem;color:var(--text3);display:flex;align-items:center;gap:4px;}
+.btn-sm{padding:6px 16px;border-radius:50px;font-size:0.78rem;font-weight:600;border:1.5px solid var(--secondary);color:var(--secondary);background:transparent;cursor:pointer;transition:all 0.3s;text-decoration:none;}
+.btn-sm:hover{background:var(--secondary);color:#fff;}
+
+/* NEWS */
+#news{background:var(--bg2);}
+.news-grid{display:grid;grid-template-columns:2fr 1fr;gap:32px;}
+.news-main{}
+.news-card{background:var(--card-bg);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);transition:all 0.3s;border:1px solid var(--border);}
+.news-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.news-card-img{height:240px;overflow:hidden;}
+.news-card-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s;}
+.news-card:hover .news-card-img img{transform:scale(1.05);}
+.news-card-body{padding:24px;}
+.news-badge{display:inline-block;padding:4px 12px;border-radius:50px;font-size:0.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;}
+.badge-research{background:rgba(6,182,212,0.15);color:var(--accent);}
+.badge-events{background:rgba(245,158,11,0.15);color:var(--gold);}
+.badge-academic{background:rgba(37,99,235,0.15);color:var(--secondary);}
+.badge-scholarship{background:rgba(16,185,129,0.15);color:#10B981;}
+.news-date{font-size:0.78rem;color:var(--text3);margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.news-card-body h3{font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:10px;line-height:1.4;}
+.news-card-body p{font-size:0.85rem;color:var(--text2);line-height:1.7;}
+.news-sidebar{display:flex;flex-direction:column;gap:16px;}
+.news-sidebar-item{background:var(--card-bg);border-radius:16px;padding:16px;box-shadow:var(--shadow);border:1px solid var(--border);display:flex;gap:14px;transition:all 0.3s;cursor:pointer;}
+.news-sidebar-item:hover{transform:translateX(4px);border-color:var(--secondary);}
+.news-thumb{width:70px;height:70px;border-radius:12px;object-fit:cover;flex-shrink:0;}
+.news-sidebar-item .badge{margin-bottom:4px;}
+.news-sidebar-item h4{font-size:0.85rem;font-weight:600;color:var(--text);line-height:1.4;margin-bottom:4px;}
+.news-sidebar-item span{font-size:0.75rem;color:var(--text3);}
+
+/* PROGRAMS */
+.programs-tabs{display:flex;gap:8px;margin-bottom:40px;flex-wrap:wrap;}
+.tab-btn{padding:10px 24px;border-radius:50px;border:1.5px solid var(--border);background:transparent;color:var(--text2);font-size:0.88rem;font-weight:600;cursor:pointer;transition:all 0.3s;}
+.tab-btn.active,.tab-btn:hover{background:var(--secondary);color:#fff;border-color:var(--secondary);}
+.programs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;}
+.program-card{background:var(--card-bg);border-radius:20px;padding:28px;box-shadow:var(--shadow);border:1px solid var(--border);transition:all 0.3s;position:relative;overflow:hidden;}
+.program-card::before{content:'';position:absolute;top:-50px;right:-50px;width:150px;height:150px;background:radial-gradient(circle,rgba(37,99,235,0.08),transparent);border-radius:50%;}
+.program-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--secondary);}
+.program-icon{width:52px;height:52px;background:linear-gradient(135deg,var(--secondary),var(--accent));border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:#fff;margin-bottom:16px;}
+.program-card h3{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:8px;}
+.program-card p{font-size:0.83rem;color:var(--text2);line-height:1.7;margin-bottom:16px;}
+.program-meta{display:flex;gap:12px;font-size:0.78rem;color:var(--text3);}
+.program-meta span{display:flex;align-items:center;gap:4px;}
+
+/* CAMPUS LIFE */
+#campus{background:var(--bg2);}
+.campus-masonry{columns:4;gap:16px;}
+.campus-item{break-inside:avoid;margin-bottom:16px;border-radius:16px;overflow:hidden;position:relative;cursor:pointer;}
+.campus-item img{width:100%;display:block;transition:transform 0.5s;}
+.campus-item:hover img{transform:scale(1.05);}
+.campus-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(15,23,42,0.8),transparent);opacity:0;transition:opacity 0.3s;display:flex;align-items:flex-end;padding:16px;}
+.campus-item:hover .campus-overlay{opacity:1;}
+.campus-overlay span{color:#fff;font-size:0.85rem;font-weight:600;}
+
+/* EVENTS */
+.events-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;}
+.event-card{background:var(--card-bg);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border);transition:all 0.3s;}
+.event-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);}
+.event-header{padding:24px;background:linear-gradient(135deg,var(--secondary),var(--accent));position:relative;overflow:hidden;}
+.event-header::after{content:'';position:absolute;top:-30px;right:-30px;width:100px;height:100px;background:rgba(255,255,255,0.1);border-radius:50%;}
+.event-date-big{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:#fff;line-height:1;}
+.event-month{font-size:0.9rem;color:rgba(255,255,255,0.8);text-transform:uppercase;letter-spacing:2px;}
+.event-type-badge{display:inline-block;padding:4px 12px;background:rgba(255,255,255,0.2);border-radius:50px;font-size:0.72rem;font-weight:600;color:#fff;margin-top:8px;}
+.event-body{padding:20px;}
+.event-body h3{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:8px;}
+.event-meta{display:flex;flex-direction:column;gap:6px;margin-top:12px;}
+.event-meta span{font-size:0.8rem;color:var(--text2);display:flex;align-items:center;gap:8px;}
+.event-meta i{color:var(--secondary);width:16px;}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid var(--border);}
+.cd-unit{text-align:center;background:var(--bg2);border-radius:10px;padding:10px 4px;}
+.cd-num{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--secondary);display:block;}
+.cd-label{font-size:0.65rem;color:var(--text3);text-transform:uppercase;letter-spacing:1px;}
+
+/* ADMISSIONS */
+#admissions{background:var(--bg2);}
+.admission-steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:24px;margin-bottom:60px;}
+.step-card{background:var(--card-bg);border-radius:20px;padding:28px;box-shadow:var(--shadow);border:1px solid var(--border);text-align:center;position:relative;}
+.step-num{position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:40px;height:40px;background:linear-gradient(135deg,var(--secondary),var(--accent));border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;color:#fff;box-shadow:0 4px 12px rgba(37,99,235,0.3);}
+.step-icon{font-size:2rem;margin:16px 0 12px;}
+.step-card h3{font-size:0.95rem;font-weight:700;color:var(--text);margin-bottom:8px;}
+.step-card p{font-size:0.82rem;color:var(--text2);line-height:1.6;}
+.form-container{background:var(--card-bg);border-radius:24px;padding:40px;box-shadow:var(--shadow-lg);border:1px solid var(--border);}
+.form-progress{display:flex;gap:0;margin-bottom:40px;position:relative;}
+.form-progress::before{content:'';position:absolute;top:20px;left:0;right:0;height:2px;background:var(--border);}
+.form-progress-fill{position:absolute;top:20px;left:0;height:2px;background:linear-gradient(90deg,var(--secondary),var(--accent));transition:width 0.5s;}
+.prog-step{display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;z-index:1;}
+.prog-dot{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem;transition:all 0.3s;border:2px solid var(--border);background:var(--card-bg);color:var(--text3);}
+.prog-dot.active{background:linear-gradient(135deg,var(--secondary),var(--accent));border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(37,99,235,0.3);}
+.prog-dot.done{background:var(--secondary);border-color:transparent;color:#fff;}
+.prog-step span{font-size:0.75rem;color:var(--text2);font-weight:500;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.form-group{display:flex;flex-direction:column;gap:8px;}
+.form-group.full{grid-column:1/-1;}
+.form-group label{font-size:0.85rem;font-weight:600;color:var(--text);}
+.form-group input,.form-group select,.form-group textarea{padding:12px 16px;border:1.5px solid var(--border);border-radius:12px;font-size:0.9rem;font-family:'DM Sans',sans-serif;background:var(--bg2);color:var(--text);transition:border-color 0.3s;outline:none;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--secondary);}
+.form-group textarea{min-height:100px;resize:vertical;}
+.form-btns{display:flex;justify-content:space-between;margin-top:28px;gap:12px;}
+.btn-next{background:linear-gradient(135deg,var(--secondary),var(--accent));color:#fff;padding:12px 28px;border-radius:50px;border:none;font-size:0.9rem;font-weight:600;cursor:pointer;transition:all 0.3s;}
+.btn-next:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,99,235,0.35);}
+.btn-prev{background:transparent;color:var(--text2);padding:12px 28px;border-radius:50px;border:1.5px solid var(--border);font-size:0.9rem;font-weight:600;cursor:pointer;transition:all 0.3s;}
+.btn-prev:hover{border-color:var(--secondary);color:var(--secondary);}
+.form-step{display:none;}
+.form-step.active{display:block;}
+
+/* AI ASSISTANT */
+#ai-assistant{background:linear-gradient(135deg,var(--bg) 0%,var(--bg3) 100%);}
+.ai-container{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.ai-chat-demo{background:var(--card-bg);border-radius:24px;box-shadow:var(--shadow-lg);border:1px solid var(--border);overflow:hidden;}
+.ai-chat-header{background:linear-gradient(135deg,var(--primary) 0%,#1E293B 100%);padding:20px 24px;display:flex;align-items:center;gap:16px;}
+.ai-avatar{width:48px;height:48px;background:linear-gradient(135deg,var(--secondary),var(--accent));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;position:relative;}
+.ai-avatar::after{content:'';position:absolute;bottom:0;right:0;width:12px;height:12px;background:#10B981;border-radius:50%;border:2px solid #1E293B;}
+.ai-header-info h3{font-size:1rem;font-weight:700;color:#fff;}
+.ai-header-info span{font-size:0.78rem;color:rgba(255,255,255,0.6);}
+.ai-messages{padding:20px;height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:16px;}
+.ai-msg{max-width:80%;animation:slideIn 0.3s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.ai-msg.bot{align-self:flex-start;}
+.ai-msg.user{align-self:flex-end;}
+.msg-bubble{padding:12px 16px;border-radius:16px;font-size:0.88rem;line-height:1.6;}
+.ai-msg.bot .msg-bubble{background:var(--bg2);color:var(--text);border-bottom-left-radius:4px;}
+.ai-msg.user .msg-bubble{background:linear-gradient(135deg,var(--secondary),var(--accent));color:#fff;border-bottom-right-radius:4px;}
+.msg-time{font-size:0.7rem;color:var(--text3);margin-top:4px;}
+.ai-msg.user .msg-time{text-align:right;}
+.typing-indicator{display:flex;gap:4px;align-items:center;padding:12px 16px;background:var(--bg2);border-radius:16px;border-bottom-left-radius:4px;width:fit-content;}
+.typing-dot{width:7px;height:7px;background:var(--text3);border-radius:50%;animation:typing-bounce 1.2s ease infinite;}
+.typing-dot:nth-child(2){animation-delay:0.2s;}
+.typing-dot:nth-child(3){animation-delay:0.4s;}
+@keyframes typing-bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-8px)}}
+.ai-input-area{padding:16px 20px;border-top:1px solid var(--border);display:flex;gap:12px;}
+.ai-input{flex:1;padding:12px 16px;border:1.5px solid var(--border);border-radius:12px;font-size:0.88rem;font-family:'DM Sans',sans-serif;background:var(--bg2);color:var(--text);outline:none;}
+.ai-input:focus{border-color:var(--secondary);}
+.ai-send{width:44px;height:44px;background:linear-gradient(135deg,var(--secondary),var(--accent));border:none;border-radius:12px;color:#fff;font-size:1rem;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;justify-content:center;}
+.ai-send:hover{transform:scale(1.05);}
+.suggested-qs{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 16px;}
+.sq-btn{padding:7px 14px;border:1.5px solid var(--border);border-radius:50px;font-size:0.78rem;color:var(--text2);background:transparent;cursor:pointer;transition:all 0.3s;}
+.sq-btn:hover{border-color:var(--secondary);color:var(--secondary);background:var(--bg3);}
+.ai-info h2{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;color:var(--text);margin-bottom:16px;}
+.ai-info p{color:var(--text2);line-height:1.8;margin-bottom:24px;}
+.ai-features{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.ai-feature{display:flex;align-items:flex-start;gap:12px;padding:16px;background:var(--bg2);border-radius:14px;}
+.ai-feature .icon{width:40px;height:40px;background:linear-gradient(135deg,var(--secondary),var(--accent));border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem;flex-shrink:0;}
+.ai-feature h4{font-size:0.88rem;font-weight:600;color:var(--text);margin-bottom:4px;}
+.ai-feature p{font-size:0.78rem;color:var(--text2);line-height:1.5;}
+
+/* FLOATING AI WIDGET */
+#ai-widget{position:fixed;bottom:30px;right:30px;z-index:800;}
+.ai-fab{width:60px;height:60px;background:linear-gradient(135deg,var(--secondary),var(--accent));border-radius:50%;border:none;color:#fff;font-size:1.5rem;cursor:pointer;box-shadow:0 8px 24px rgba(37,99,235,0.4);transition:all 0.3s;display:flex;align-items:center;justify-content:center;}
+.ai-fab:hover{transform:scale(1.1);}
+.ai-widget-popup{position:absolute;bottom:80px;right:0;width:320px;background:var(--card-bg);border-radius:20px;box-shadow:var(--shadow-lg);border:1px solid var(--border);overflow:hidden;display:none;animation:popUp 0.3s ease;}
+.ai-widget-popup.open{display:block;}
+@keyframes popUp{from{opacity:0;transform:translateY(10px) scale(0.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+.widget-header{background:linear-gradient(135deg,var(--secondary),var(--accent));padding:16px;display:flex;align-items:center;justify-content:space-between;}
+.widget-header h4{color:#fff;font-size:0.95rem;font-weight:700;}
+.widget-close{background:rgba(255,255,255,0.2);border:none;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:0.9rem;display:flex;align-items:center;justify-content:center;}
+.widget-msgs{padding:16px;height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;}
+.widget-msg{font-size:0.82rem;padding:10px 14px;border-radius:12px;line-height:1.5;}
+.widget-msg.bot{background:var(--bg2);color:var(--text);}
+.widget-msg.user{background:linear-gradient(135deg,var(--secondary),var(--accent));color:#fff;align-self:flex-end;}
+.widget-input-row{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--border);}
+.widget-input{flex:1;padding:10px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:0.82rem;background:var(--bg2);color:var(--text);outline:none;font-family:'DM Sans',sans-serif;}
+.widget-send{width:38px;height:38px;background:linear-gradient(135deg,var(--secondary),var(--accent));border:none;border-radius:10px;color:#fff;cursor:pointer;font-size:0.9rem;display:flex;align-items:center;justify-content:center;}
+
+/* CONTACT */
+#contact{background:var(--bg2);}
+.contact-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:60px;}
+.contact-info h3{font-size:1.3rem;font-weight:700;color:var(--text);margin-bottom:24px;}
+.contact-item{display:flex;align-items:flex-start;gap:16px;margin-bottom:24px;}
+.contact-icon{width:48px;height:48px;background:linear-gradient(135deg,var(--secondary),var(--accent));border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:#fff;flex-shrink:0;}
+.contact-item h4{font-size:0.9rem;font-weight:700;color:var(--text);margin-bottom:4px;}
+.contact-item p{font-size:0.85rem;color:var(--text2);line-height:1.6;}
+.social-links{display:flex;gap:12px;margin-top:32px;}
+.social-link{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text2);font-size:1.1rem;text-decoration:none;transition:all 0.3s;}
+.social-link:hover{background:var(--secondary);border-color:var(--secondary);color:#fff;transform:translateY(-3px);}
+.contact-form{background:var(--card-bg);border-radius:24px;padding:36px;box-shadow:var(--shadow);border:1px solid var(--border);}
+.contact-form h3{font-size:1.3rem;font-weight:700;color:var(--text);margin-bottom:24px;}
+.map-container{margin-top:24px;border-radius:16px;overflow:hidden;border:1px solid var(--border);}
+.map-container iframe{width:100%;height:200px;border:none;display:block;}
+
+/* TESTIMONIALS */
+.testimonials-wrap{overflow:hidden;position:relative;}
+.testimonials-track{display:flex;gap:24px;animation:scroll-testimonials 30s linear infinite;}
+.testimonials-track:hover{animation-play-state:paused;}
+@keyframes scroll-testimonials{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.testimonial-card{background:var(--card-bg);border-radius:20px;padding:28px;box-shadow:var(--shadow);border:1px solid var(--border);min-width:320px;flex-shrink:0;}
+.testimonial-stars{color:#F59E0B;margin-bottom:12px;font-size:0.9rem;}
+.testimonial-text{font-size:0.9rem;color:var(--text2);line-height:1.8;margin-bottom:20px;font-style:italic;}
+.testimonial-author{display:flex;align-items:center;gap:12px;}
+.author-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--secondary),var(--accent));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;color:#fff;}
+.author-info strong{font-size:0.9rem;color:var(--text);display:block;}
+.author-info span{font-size:0.78rem;color:var(--text3);}
+
+/* TICKER */
+.ticker-wrap{background:linear-gradient(135deg,var(--secondary),var(--accent));padding:12px 0;overflow:hidden;}
+.ticker-content{display:flex;animation:ticker 20s linear infinite;white-space:nowrap;}
+.ticker-item{padding:0 40px;color:#fff;font-size:0.85rem;font-weight:500;display:flex;align-items:center;gap:12px;}
+.ticker-dot{width:6px;height:6px;background:rgba(255,255,255,0.6);border-radius:50%;}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* BACK TO TOP */
+#backTop{position:fixed;bottom:100px;right:30px;width:46px;height:46px;background:var(--secondary);border:none;border-radius:12px;color:#fff;font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow);opacity:0;transition:all 0.3s;z-index:700;display:flex;align-items:center;justify-content:center;}
+#backTop.visible{opacity:1;}
+#backTop:hover{transform:translateY(-4px);}
+
+/* FOOTER */
+footer{background:var(--footer-bg);color:var(--footer-text);}
+.footer-top{padding:80px 0 40px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;}
+.footer-brand .logo-text{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;color:#fff;margin-bottom:16px;}
+.footer-brand p{font-size:0.85rem;line-height:1.8;margin-bottom:24px;}
+.footer-col h4{font-size:0.9rem;font-weight:700;color:#fff;margin-bottom:20px;position:relative;padding-bottom:10px;}
+.footer-col h4::after{content:'';position:absolute;bottom:0;left:0;width:30px;height:2px;background:var(--secondary);}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:10px;}
+.footer-col ul li a{color:var(--footer-text);text-decoration:none;font-size:0.85rem;transition:color 0.3s;display:flex;align-items:center;gap:6px;}
+.footer-col ul li a:hover{color:var(--accent);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.05);padding:24px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+.footer-bottom p{font-size:0.82rem;}
+.footer-links{display:flex;gap:20px;}
+.footer-links a{color:var(--footer-text);text-decoration:none;font-size:0.82rem;transition:color 0.3s;}
+.footer-links a:hover{color:var(--accent);}
+.wave-footer{width:100%;overflow:hidden;line-height:0;background:var(--bg2);}
+.wave-footer svg{display:block;}
+
+/* VIRTUAL TOUR */
+.tour-container{background:linear-gradient(135deg,var(--primary),#1E3A8A);border-radius:24px;padding:60px;text-align:center;position:relative;overflow:hidden;}
+.tour-container::before{content:'';position:absolute;top:-100px;left:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(37,99,235,0.3),transparent);border-radius:50%;}
+.tour-container::after{content:'';position:absolute;bottom:-100px;right:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(6,182,212,0.3),transparent);border-radius:50%;}
+.tour-content{position:relative;z-index:1;}
+.tour-content h2{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;color:#fff;margin-bottom:16px;}
+.tour-content p{color:rgba(255,255,255,0.7);margin-bottom:32px;font-size:1.05rem;line-height:1.8;}
+.play-btn{width:80px;height:80px;background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.3);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:2rem;color:#fff;cursor:pointer;margin-bottom:24px;transition:all 0.3s;backdrop-filter:blur(10px);}
+.play-btn:hover{background:rgba(255,255,255,0.25);transform:scale(1.1);}
+.tour-features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px;}
+.tour-feat{background:rgba(255,255,255,0.08);border-radius:16px;padding:20px;border:1px solid rgba(255,255,255,0.1);}
+.tour-feat i{font-size:1.8rem;color:var(--accent);margin-bottom:10px;}
+.tour-feat h4{color:#fff;font-size:0.9rem;font-weight:600;margin-bottom:4px;}
+.tour-feat p{color:rgba(255,255,255,0.6);font-size:0.8rem;}
+
+/* RESEARCH */
+.research-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px;}
+.research-card{background:var(--card-bg);border-radius:20px;padding:28px;box-shadow:var(--shadow);border:1px solid var(--border);transition:all 0.3s;position:relative;overflow:hidden;}
+.research-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--secondary),var(--accent));}
+.research-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);}
+.research-tag{display:inline-block;padding:4px 12px;background:rgba(37,99,235,0.1);color:var(--secondary);border-radius:50px;font-size:0.72rem;font-weight:600;margin-bottom:12px;text-transform:uppercase;letter-spacing:1px;}
+.research-card h3{font-size:0.95rem;font-weight:700;color:var(--text);margin-bottom:8px;line-height:1.4;}
+.research-card p{font-size:0.82rem;color:var(--text2);line-height:1.6;margin-bottom:16px;}
+.research-meta{display:flex;justify-content:space-between;align-items:center;}
+.research-meta .team{font-size:0.78rem;color:var(--text3);display:flex;align-items:center;gap:6px;}
+.research-status{padding:4px 12px;border-radius:50px;font-size:0.72rem;font-weight:600;}
+.status-ongoing{background:rgba(16,185,129,0.1);color:#10B981;}
+.status-completed{background:rgba(100,116,139,0.1);color:#64748B;}
+
+/* ACHIEVEMENTS */
+#achievements{background:linear-gradient(135deg,var(--secondary) 0%,#1E3A8A 50%,var(--accent) 100%);}
+.achievements-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px;}
+.achievement-card{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:28px;text-align:center;backdrop-filter:blur(10px);transition:all 0.3s;}
+.achievement-card:hover{background:rgba(255,255,255,0.2);transform:translateY(-4px);}
+.achievement-icon{font-size:2.5rem;margin-bottom:12px;}
+.achievement-num{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;color:#fff;display:block;}
+.achievement-label{font-size:0.82rem;color:rgba(255,255,255,0.7);margin-top:4px;text-transform:uppercase;letter-spacing:1px;}
+
+/* LIBRARY */
+.library-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px;}
+.book-card{background:var(--card-bg);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border);transition:all 0.3s;}
+.book-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.book-cover{height:200px;position:relative;overflow:hidden;}
+.book-cover img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s;}
+.book-card:hover .book-cover img{transform:scale(1.05);}
+.book-avail{position:absolute;top:12px;right:12px;padding:4px 10px;border-radius:50px;font-size:0.7rem;font-weight:600;}
+.avail-yes{background:rgba(16,185,129,0.9);color:#fff;}
+.avail-no{background:rgba(239,68,68,0.9);color:#fff;}
+.book-body{padding:16px;}
+.book-body h4{font-size:0.88rem;font-weight:700;color:var(--text);margin-bottom:4px;line-height:1.3;}
+.book-author{font-size:0.78rem;color:var(--text2);margin-bottom:8px;}
+.book-category{font-size:0.72rem;color:var(--secondary);font-weight:600;text-transform:uppercase;letter-spacing:1px;}
+
+/* ANIMATIONS */
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .about-grid,.ai-container,.contact-grid{grid-template-columns:1fr;}
+  .news-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .hero-stats{position:relative;bottom:auto;right:auto;margin-top:40px;}
+  .campus-masonry{columns:3;}
+  .tour-features{grid-template-columns:1fr;}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .btn-apply{display:none;}
+  section{padding:70px 0;}
+  .form-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .about-badge-float{display:none;}
+  .campus-masonry{columns:2;}
+  .hero-stats{grid-template-columns:repeat(2,1fr);}
+  .about-values{grid-template-columns:1fr;}
+  .ai-features{grid-template-columns:1fr;}
+}
+@media(max-width:480px){
+  .campus-masonry{columns:1;}
+  .hero-stats{grid-template-columns:1fr 1fr;}
+}
+
+/* ANNOUNCEMENT TICKER */
+.announcement-ticker{background:var(--primary);color:#fff;padding:10px 0;overflow:hidden;}
+[data-theme="dark"] .announcement-ticker{background:#020617;}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">PU Maubin</div>
+  <div style="font-size:0.75rem;color:rgba(255,255,255,0.5);margin-top:8px;letter-spacing:3px;text-transform:uppercase;">Loading...</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-container">
+    <a href="#hero" class="nav-brand">
+      <div class="nav-logo">PU</div>
+      <div class="nav-brand-text">
+        <span>Polytechnic University</span>
+        <span>Maubin · Est. 1999</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#hero" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#faculties">Faculties</a></li>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#library">Library</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#admissions">Admissions</a></li>
+      <li><a href="#ai-assistant">AI Assistant</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark Mode">
+        <i class="fas fa-moon" id="themeIcon"></i>
+      </button>
+      <a href="#admissions" class="btn-apply">Apply Now</a>
+      <div class="hamburger" onclick="toggleMobile()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMobile()"><i class="fas fa-times"></i></button>
+  <a href="#hero" onclick="toggleMobile()">🏠 Home</a>
+  <a href="#about" onclick="toggleMobile()">ℹ️ About University</a>
+  <a href="#faculties" onclick="toggleMobile()">🏛️ Faculties</a>
+  <a href="#programs" onclick="toggleMobile()">📚 Programs</a>
+  <a href="#research" onclick="toggleMobile()">🔬 Research</a>
+  <a href="#news" onclick="toggleMobile()">📰 News</a>
+  <a href="#library" onclick="toggleMobile()">📖 Library</a>
+  <a href="#events" onclick="toggleMobile()">📅 Events</a>
+  <a href="#admissions" onclick="toggleMobile()">🎓 Admissions</a>
+  <a href="#ai-assistant" onclick="toggleMobile()">🤖 AI Assistant</a>
+  <a href="#contact" onclick="toggleMobile()">📞 Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <img class="hero-bg-img" src="https://images.unsplash.com/photo-1562774053-701939374585?w=1920&q=80" alt="Polytechnic University Maubin Campus">
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-content">
+    <div style="max-width:700px;">
+      <div class="hero-badge"><i class="fas fa-star"></i> Excellence in Technology & Engineering</div>
+      <h1 class="hero-title">Polytechnic<br>University <span>(Maubin)</span></h1>
+      <div class="typing-text" id="typingText"></div>
+      <p class="hero-desc">A premier institution of higher learning dedicated to advancing technology, engineering, and innovation in Myanmar. Shaping tomorrow's engineers and technologists since 1999.</p>
+      <div class="hero-btns">
+        <a href="#admissions" class="btn-primary"><i class="fas fa-graduation-cap"></i> Apply Now</a>
+        <a href="#programs" class="btn-outline"><i class="fas fa-compass"></i> Explore Programs</a>
+        <a href="#about" class="btn-outline"><i class="fas fa-play-circle"></i> Virtual Tour</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num" data-count="8500">0</div>
+        <div class="stat-label">Students</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" data-count="420">0</div>
+        <div class="stat-label">Faculty Staff</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" data-count="12">0</div>
+        <div class="stat-label">Departments</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" data-count="180">0</div>
+        <div class="stat-label">Research Projects</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-dot"></div>
+  </div>
+</section>
+<!-- ANNOUNCEMENT TICKER -->
+<div class="ticker-wrap">
+    <div class="ticker-content">
+      <div class="ticker-item"><span class="ticker-dot"></span>📢 Admission Applications Open for Academic Year 2025-2026</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>🏆 PU Maubin wins Best Engineering Project Award at National Tech Expo 2024</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>🎓 Scholarship Applications Deadline: March 31, 2025</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>🔬 New Research Lab for Renewable Energy opens in March 2025</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>📅 Annual Engineering Symposium: April 20-22, 2025</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>📢 Admission Applications Open for Academic Year 2025-2026</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>🏆 PU Maubin wins Best Engineering Project Award at National Tech Expo 2024</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>🎓 Scholarship Applications Deadline: March 31, 2025</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>🔬 New Research Lab for Renewable Energy opens in March 2025</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>📅 Annual Engineering Symposium: April 20-22, 2025</div>
+    </div>
+  </div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap" data-aos="fade-right">
+        <img class="about-img" src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=800&q=80" alt="PU Maubin Campus">
+        <div class="about-badge-float">
+          <div class="icon"><i class="fas fa-award"></i></div>
+          <div class="info">
+            <strong>25+ Years</strong>
+            <span>of Engineering Excellence</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-content" data-aos="fade-left">
+        <div class="section-tag"><i class="fas fa-university"></i> About Us</div>
+        <h2 class="section-title">Shaping <span>Future Engineers</span> of Myanmar</h2>
+        <p>Polytechnic University (Maubin), established in 1999, is one of Myanmar's leading engineering and technology universities located in Maubin Township, Ayeyarwady Region. We are committed to producing highly skilled graduates who contribute to national development.</p>
+        <p>Our university offers programs in Civil Engineering, Mechanical Engineering, Electrical Engineering, Electronic Engineering, and Information Technology — equipping students with both theoretical knowledge and practical expertise.</p>
+        <div class="about-values">
+          <div class="value-item">
+            <div class="value-icon"><i class="fas fa-lightbulb"></i></div>
+            <div>
+              <h4>Innovation</h4>
+              <p>Fostering creative engineering solutions for real-world challenges.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon"><i class="fas fa-handshake"></i></div>
+            <div>
+              <h4>Integrity</h4>
+              <p>Upholding the highest standards of academic and professional ethics.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon"><i class="fas fa-globe"></i></div>
+            <div>
+              <h4>Excellence</h4>
+              <p>Pursuing world-class education in engineering and technology.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon"><i class="fas fa-users"></i></div>
+            <div>
+              <h4>Community</h4>
+              <p>Building graduates who serve Myanmar and the global community.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:50px;" data-aos="fade-up">
+      <div class="section-tag" style="background:rgba(255,255,255,0.15);color:#fff;"><i class="fas fa-trophy"></i> Our Achievements</div>
+      <h2 class="section-title" style="color:#fff;">Milestones That <span style="color:var(--gold)">Define Us</span></h2>
+    </div>
+    <div class="achievements-grid">
+      <div class="achievement-card" data-aos="zoom-in" data-aos-delay="0">
+        <div class="achievement-icon">🎓</div>
+        <span class="achievement-num counter" data-count="15000">0</span>
+        <div class="achievement-label">Alumni Worldwide</div>
+      </div>
+      <div class="achievement-card" data-aos="zoom-in" data-aos-delay="100">
+        <div class="achievement-icon">🏆</div>
+        <span class="achievement-num counter" data-count="48">0</span>
+        <div class="achievement-label">National Awards</div>
+      </div>
+      <div class="achievement-card" data-aos="zoom-in" data-aos-delay="200">
+        <div class="achievement-icon">🔬</div>
+        <span class="achievement-num counter" data-count="180">0</span>
+        <div class="achievement-label">Research Papers</div>
+      </div>
+      <div class="achievement-card" data-aos="zoom-in" data-aos-delay="300">
+        <div class="achievement-icon">🌏</div>
+        <span class="achievement-num counter" data-count="25">0</span>
+        <div class="achievement-label">Partner Universities</div>
+      </div>
+      <div class="achievement-card" data-aos="zoom-in" data-aos-delay="400">
+        <div class="achievement-icon">💡</div>
+        <span class="achievement-num counter" data-count="62">0</span>
+        <div class="achievement-label">Patents Filed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACULTIES -->
+<section id="faculties">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <div>
+        <div class="section-tag"><i class="fas fa-building"></i> Academic Excellence</div>
+        <h2 class="section-title">Our <span>Departments</span></h2>
+        <p class="section-desc">World-class engineering and technology departments led by distinguished academics and industry experts.</p>
+      </div>
+      <a href="#programs" class="view-all">View All Programs <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="faculties-grid">
+      <div class="faculty-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="faculty-img">
+          <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=600&q=80" alt="Civil Engineering">
+          <div class="faculty-overlay"></div>
+          <div class="faculty-icon"><i class="fas fa-drafting-compass"></i></div>
+        </div>
+        <div class="faculty-body">
+          <h3>Civil Engineering</h3>
+          <p>Designing sustainable infrastructure and structures. Specializations in structural, geotechnical, and water resources engineering.</p>
+          <div class="faculty-meta">
+            <span class="faculty-students"><i class="fas fa-user-graduate"></i> 1,800 Students</span>
+            <a href="#programs" class="btn-sm">Learn More</a>
+          </div>
+        </div>
+      </div>
+      <div class="faculty-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="faculty-img">
+          <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=600&q=80" alt="Mechanical Engineering">
+          <div class="faculty-overlay"></div>
+          <div class="faculty-icon"><i class="fas fa-cog"></i></div>
+        </div>
+        <div class="faculty-body">
+          <h3>Mechanical Engineering</h3>
+          <p>From thermodynamics to machine design, our graduates power Myanmar's manufacturing and industrial sectors.</p>
+          <div class="faculty-meta">
+            <span class="faculty-students"><i class="fas fa-user-graduate"></i> 1,500 Students</span>
+            <a href="#programs" class="btn-sm">Learn More</a>
+          </div>
+        </div>
+      </div>
+      <div class="faculty-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="faculty-img">
+          <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=600&q=80" alt="Electrical Engineering">
+          <div class="faculty-overlay"></div>
+          <div class="faculty-icon"><i class="fas fa-bolt"></i></div>
+        </div>
+        <div class="faculty-body">
+          <h3>Electrical Engineering</h3>
+          <p>Power systems, renewable energy, and electrical machines. Powering the future of Myanmar's energy sector.</p>
+          <div class="faculty-meta">
+            <span class="faculty-students"><i class="fas fa-user-graduate"></i> 1,600 Students</span>
+            <a href="#programs" class="btn-sm">Learn More</a>
+          </div>
+        </div>
+      </div>
+      <div class="faculty-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="faculty-img">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80" alt="Electronic Engineering">
+          <div class="faculty-overlay"></div>
+          <div class="faculty-icon"><i class="fas fa-microchip"></i></div>
+        </div>
+        <div class="faculty-body">
+          <h3>Electronic Engineering</h3>
+          <p>Circuits, embedded systems, and telecommunications. Developing the engineers behind modern electronics.</p>
+          <div class="faculty-meta">
+            <span class="faculty-students"><i class="fas fa-user-graduate"></i> 1,200 Students</span>
+            <a href="#programs" class="btn-sm">Learn More</a>
+          </div>
+        </div>
+      </div>
+      <div class="faculty-card" data-aos="fade-up" data-aos-delay="320">
+        <div class="faculty-img">
+          <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&q=80" alt="Information Technology">
+          <div class="faculty-overlay"></div>
+          <div class="faculty-icon"><i class="fas fa-laptop-code"></i></div>
+        </div>
+        <div class="faculty-body">
+          <h3>Information Technology</h3>
+          <p>Software development, networking, AI and data science. Preparing IT professionals for the digital economy.</p>
+          <div class="faculty-meta">
+            <span class="faculty-students"><i class="fas fa-user-graduate"></i> 2,000 Students</span>
+            <a href="#programs" class="btn-sm">Learn More</a>
+          </div>
+        </div>
+      </div>
+      <div class="faculty-card" data-aos="fade-up" data-aos-delay="400">
+        <div class="faculty-img">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="Chemical Engineering">
+          <div class="faculty-overlay"></div>
+          <div class="faculty-icon"><i class="fas fa-flask"></i></div>
+        </div>
+        <div class="faculty-body">
+          <h3>Chemical Engineering</h3>
+          <p>Process engineering, materials science and environmental engineering for sustainable development.</p>
+          <div class="faculty-meta">
+            <span class="faculty-students"><i class="fas fa-user-graduate"></i> 800 Students</span>
+            <a href="#programs" class="btn-sm">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs" style="background:var(--bg2);">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <div>
+        <div class="section-tag"><i class="fas fa-book-open"></i> Academic Programs</div>
+        <h2 class="section-title">Our <span>Programs</span></h2>
+        <p class="section-desc">Choose from our comprehensive range of undergraduate, postgraduate, and diploma programs.</p>
+      </div>
+    </div>
+    <div class="programs-tabs" data-aos="fade-up">
+      <button class="tab-btn active" onclick="filterPrograms('all')">All Programs</button>
+      <button class="tab-btn" onclick="filterPrograms('undergraduate')">Undergraduate (B.E)</button>
+      <button class="tab-btn" onclick="filterPrograms('postgraduate')">Postgraduate (M.E)</button>
+      <button class="tab-btn" onclick="filterPrograms('diploma')">Diploma</button>
+    </div>
+    <div class="programs-grid" id="programsGrid">
+      <div class="program-card" data-category="undergraduate" data-aos="fade-up">
+        <div class="program-icon"><i class="fas fa-drafting-compass"></i></div>
+        <h3>B.E Civil Engineering</h3>
+        <p>5-year program covering structural design, geotechnical engineering, transportation, and water resources.</p>
+        <div class="program-meta">
+          <span><i class="fas fa-clock"></i> 5 Years</span>
+          <span><i class="fas fa-users"></i> 300 seats</span>
+          <span><i class="fas fa-certificate"></i> B.E Degree</span>
+        </div>
+      </div>
+      <div class="program-card" data-category="undergraduate" data-aos="fade-up" data-aos-delay="80">
+        <div class="program-icon"><i class="fas fa-cog"></i></div>
+        <h3>B.E Mechanical Engineering</h3>
+        <p>5-year program focusing on thermodynamics, fluid mechanics, manufacturing, and machine design.</p>
+        <div class="program-meta">
+          <span><i class="fas fa-clock"></i> 5 Years</span>
+          <span><i class="fas fa-users"></i> 250 seats</span>
+          <span><i class="fas fa-certificate"></i> B.E Degree</span>
+        </div>
+      </div>
+      <div class="program-card" data-category="undergraduate" data-aos="fade-up" data-aos-delay="160">
+        <div class="program-icon"><i class="fas fa-bolt"></i></div>
+        <h3>B.E Electrical Engineering</h3>
+        <p>5-year program in power systems, electrical machines, control systems, and renewable energy.</p>
+        <div class="program-meta">
+          <span><i class="fas fa-clock"></i> 5 Years</span>
+          <span><i class="fas fa-users"></i> 280 seats</span>
+          <span><i class="fas fa-certificate"></i> B.E Degree</span>
+        </div>
+      </div>
+      <div class="program-card" data-category="undergraduate" data-aos="fade-up" data-aos-delay="240">
+        <div class="program-icon"><i class="fas fa-microchip"></i></div>
+        <h3>B.E Electronic Engineering</h3>
+        <p>5-year program in digital electronics, embedded systems, telecommunications, and signal processing.</p>
+        <div class="program-meta">
+          <span><i class="fas fa-clock"></i> 5 Years</span>
+          <span><i class="fas fa-users"></i> 220 seats</span>
+          <span><i class="fas fa-certificate"></i> B.E Degree</span>
+        </div>
+      </div>
+      <div class="program-card" data-category="undergraduate" data-aos="fade-up" data-aos-delay="320">
+        <div class="program-icon"><i class="fas fa-laptop-code"></i></div>
+        <h3>B.E Information Technology</h3>
+        <p>4-year program covering software engineering, networking, databases, AI, and cybersecurity.</p>
+        <div class="program-meta">
+          <span><i class="fas fa-clock"></i> 4 Years</span>
+          <span><i class="fas fa-users"></i> 350 seats</span>
+          <span><i class="fas fa-certificate"></i> B.E Degree</span>
+        </div>
+      </div>
+      <div class="program-card" data-category="postgraduate" data-aos="fade-up" data-aos-delay="0">
+        <div class="program-icon"><i class="fas fa-flask"></i></div>
+        <h3>M.E Structural Engineering</h3>
+        <p>Advanced study in structural analysis, earthquake engineering, and advanced materials for civil infrastructure.</p>
+        <div class="program-meta">
+          <span><i class="fas fa-clock"></i> 2 Years</span>
+          <span><i class="fas fa-users"></i> 60 seats</span>
+          <span><i class="fas fa-certificate"></i> M.E Degree</span>
+        </div>
+      </div>
+      <div class="program-card" data-category="postgraduate" data-aos="fade-up" data-aos-delay="80">
+        <div class="program-icon"><i class="fas fa-brain"></i></div>
+        <h3>M.E Computer Engineering</h3>
+        <p>Advanced program in AI, machine learning, computer architecture, and intelligent systems design.</p>
+        <div class="program-meta">
+          <span><i class="fas fa-clock"></i> 2 Years</span>
+          <span><i class="fas fa-users"></i> 50 seats</span>
+          <span><i class="fas fa-certificate"></i> M.E Degree</span>
+        </div>
+      </div>
+      <div class="program-card" data-category="diploma" data-aos="fade-up" data-aos-delay="0">
+        <div class="program-icon"><i class="fas fa-tools"></i></div>
+        <h3>Diploma in AutoCAD & Design</h3>
+        <p>1-year professional diploma in computer-aided design for engineering drafting and 3D modeling.</p>
+        <div class="program-meta">
+          <span><i class="fas fa-clock"></i> 1 Year</span>
+          <span><i class="fas fa-users"></i> 100 seats</span>
+          <span><i class="fas fa-certificate"></i> Diploma</span>
+        </div>
+      </div>
+      <div class="program-card" data-category="diploma" data-aos="fade-up" data-aos-delay="80">
+        <div class="program-icon"><i class="fas fa-network-wired"></i></div>
+        <h3>Diploma in Networking</h3>
+        <p>1-year program covering network administration, cybersecurity, and IT infrastructure management.</p>
+        <div class="program-meta">
+          <span><i class="fas fa-clock"></i> 1 Year</span>
+          <span><i class="fas fa-users"></i> 80 seats</span>
+          <span><i class="fas fa-certificate"></i> Diploma</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <div>
+        <div class="section-tag"><i class="fas fa-microscope"></i> Research & Innovation</div>
+        <h2 class="section-title">Cutting-Edge <span>Research</span></h2>
+        <p class="section-desc">Our faculty and students are driving innovation through applied research that benefits Myanmar and the world.</p>
+      </div>
+    </div>
+    <div class="research-grid">
+      <div class="research-card" data-aos="fade-up" data-aos-delay="0">
+        <span class="research-tag">Renewable Energy</span>
+        <h3>Solar Power Optimization for Rural Electrification in Ayeyarwady Region</h3>
+        <p>Developing cost-effective solar micro-grid solutions for off-grid villages with innovative energy storage systems.</p>
+        <div class="research-meta">
+          <span class="team"><i class="fas fa-users"></i> 8 Researchers</span>
+          <span class="research-status status-ongoing">Ongoing</span>
+        </div>
+      </div>
+      <div class="research-card" data-aos="fade-up" data-aos-delay="80">
+        <span class="research-tag">Smart Infrastructure</span>
+        <h3>IoT-Based Structural Health Monitoring for Bridges in Myanmar</h3>
+        <p>Real-time bridge safety monitoring using embedded sensors and machine learning algorithms for predictive maintenance.</p>
+        <div class="research-meta">
+          <span class="team"><i class="fas fa-users"></i> 6 Researchers</span>
+          <span class="research-status status-ongoing">Ongoing</span>
+        </div>
+      </div>
+      <div class="research-card" data-aos="fade-up" data-aos-delay="160">
+        <span class="research-tag">AI & Computing</span>
+        <h3>Machine Learning for Early Flood Prediction in Ayeyarwady Delta</h3>
+        <p>AI-driven flood forecasting system using satellite imagery and meteorological data to protect vulnerable communities.</p>
+        <div class="research-meta">
+          <span class="team"><i class="fas fa-users"></i> 10 Researchers</span>
+          <span class="research-status status-ongoing">Ongoing</span>
+        </div>
+      </div>
+      <div class="research-card" data-aos="fade-up" data-aos-delay="240">
+        <span class="research-tag">Water Resources</span>
+        <h3>Advanced Water Treatment Technologies for Clean Water Access</h3>
+        <p>Developing low-cost, effective water purification systems suitable for rural Myanmar using local materials.</p>
+        <div class="research-meta">
+          <span class="team"><i class="fas fa-users"></i> 5 Researchers</span>
+          <span class="research-status status-completed">Completed</span>
+        </div>
+      </div>
+      <div class="research-card" data-aos="fade-up" data-aos-delay="320">
+        <span class="research-tag">Manufacturing</span>
+        <h3>3D Printing for Affordable Medical Device Manufacturing in Myanmar</h3>
+        <p>Using additive manufacturing to produce affordable prosthetics and medical equipment for local healthcare needs.</p>
+        <div class="research-meta">
+          <span class="team"><i class="fas fa-users"></i> 7 Researchers</span>
+          <span class="research-status status-ongoing">Ongoing</span>
+        </div>
+      </div>
+      <div class="research-card" data-aos="fade-up" data-aos-delay="400">
+        <span class="research-tag">Cybersecurity</span>
+        <h3>Cybersecurity Framework for Myanmar's Digital Banking Infrastructure</h3>
+        <p>Developing robust security protocols and intrusion detection systems for financial technology platforms.</p>
+        <div class="research-meta">
+          <span class="team"><i class="fas fa-users"></i> 4 Researchers</span>
+          <span class="research-status status-ongoing">Ongoing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <div>
+        <div class="section-tag"><i class="fas fa-newspaper"></i> Latest Updates</div>
+        <h2 class="section-title">News & <span>Announcements</span></h2>
+      </div>
+      <a href="#" class="view-all">All News <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="news-grid" data-aos="fade-up">
+      <div>
+        <div class="news-card" style="margin-bottom:24px;">
+          <div class="news-card-img">
+            <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&q=80" alt="Tech Expo">
+          </div>
+          <div class="news-card-body">
+            <span class="news-badge badge-research">Research</span>
+            <div class="news-date"><i class="fas fa-calendar"></i> December 15, 2024</div>
+            <h3>PU Maubin Students Win Gold at National Engineering Innovation Competition 2024</h3>
+            <p>A team of five Final Year IT students from PU Maubin secured the Gold Award at the National Engineering Innovation Competition held in Naypyidaw, showcasing their AI-powered flood prediction system for the Ayeyarwady Delta region.</p>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-card-img">
+            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&q=80" alt="Scholarship">
+          </div>
+          <div class="news-card-body">
+            <span class="news-badge badge-scholarship">Scholarship</span>
+            <div class="news-date"><i class="fas fa-calendar"></i> November 28, 2024</div>
+            <h3>New STEM Excellence Scholarship Program Announced for 2025</h3>
+            <p>PU Maubin announces a full scholarship program covering tuition and accommodation for top-performing students from underprivileged backgrounds in Ayeyarwady Region, sponsored by the Myanmar Engineering Society.</p>
+          </div>
+        </div>
+      </div>
+      <div class="news-sidebar">
+        <div class="news-sidebar-item">
+          <img class="news-thumb" src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?w=200&q=80" alt="Lab">
+          <div>
+            <span class="news-badge badge-research" style="font-size:0.65rem;padding:3px 8px;">Research</span>
+            <h4>New Renewable Energy Research Lab Opens</h4>
+            <span>Dec 10, 2024</span>
+          </div>
+        </div>
+        <div class="news-sidebar-item">
+          <img class="news-thumb" src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=200&q=80" alt="Seminar">
+          <div>
+            <span class="news-badge badge-events" style="font-size:0.65rem;padding:3px 8px;">Event</span>
+            <h4>International Engineering Seminar: Feb 2025</h4>
+            <span>Dec 5, 2024</span>
+          </div>
+        </div>
+        <div class="news-sidebar-item">
+          <img class="news-thumb" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=200&q=80" alt="Academic">
+          <div>
+            <span class="news-badge badge-academic" style="font-size:0.65rem;padding:3px 8px;">Academic</span>
+            <h4>New Curriculum for B.E IT Program Updated</h4>
+            <span>Nov 22, 2024</span>
+          </div>
+        </div>
+        <div class="news-sidebar-item">
+          <img class="news-thumb" src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=200&q=80" alt="Admission">
+          <div>
+            <span class="news-badge badge-scholarship" style="font-size:0.65rem;padding:3px 8px;">Admissions</span>
+            <h4>Postgraduate Applications Now Open 2025</h4>
+            <span>Nov 15, 2024</span>
+          </div>
+        </div>
+        <div class="news-sidebar-item">
+          <img class="news-thumb" src="https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?w=200&q=80" alt="Library">
+          <div>
+            <span class="news-badge badge-academic" style="font-size:0.65rem;padding:3px 8px;">Library</span>
+            <h4>Digital Library Expands with 5,000 New E-Books</h4>
+            <span>Nov 8, 2024</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIRTUAL TOUR -->
+<section id="virtual-tour" style="background:var(--bg);">
+  <div class="container">
+    <div class="tour-container" data-aos="zoom-in">
+      <div class="tour-content">
+        <div class="section-tag" style="background:rgba(255,255,255,0.15);color:#fff;margin:0 auto 16px;"><i class="fas fa-vr-cardboard"></i> Virtual Tour</div>
+        <h2>Experience Our Campus</h2>
+        <p>Take an immersive virtual tour of Polytechnic University (Maubin) — explore our state-of-the-art labs, workshops, library, and beautiful campus grounds.</p>
+        <div class="play-btn" onclick="alert('Virtual tour coming soon! Contact us for a campus visit.')">
+          <i class="fas fa-play"></i>
+        </div>
+        <div>
+          <a href="#contact" class="btn-primary" style="display:inline-flex;"><i class="fas fa-map-marker-alt"></i> Schedule Campus Visit</a>
+        </div>
+        <div class="tour-features">
+          <div class="tour-feat">
+            <i class="fas fa-flask"></i>
+            <h4>Modern Labs</h4>
+            <p>State-of-the-art engineering and IT laboratories</p>
+          </div>
+          <div class="tour-feat">
+            <i class="fas fa-book"></i>
+            <h4>Digital Library</h4>
+            <p>Extensive collection of books, journals & digital resources</p>
+          </div>
+          <div class="tour-feat">
+            <i class="fas fa-futbol"></i>
+            <h4>Sports Facilities</h4>
+            <p>Football, basketball, badminton courts and more</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIBRARY -->
+<section id="library" style="background:var(--bg2);">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <div>
+        <div class="section-tag"><i class="fas fa-book"></i> Knowledge Hub</div>
+        <h2 class="section-title">University <span>Library</span></h2>
+        <p class="section-desc">Access over 50,000 books, journals, and digital resources across all engineering and technology disciplines.</p>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;margin-bottom:40px;" data-aos="fade-up">
+      <div style="background:linear-gradient(135deg,var(--secondary),var(--accent));border-radius:16px;padding:24px;text-align:center;color:#fff;">
+        <i class="fas fa-book" style="font-size:2rem;margin-bottom:8px;"></i>
+        <div style="font-size:1.5rem;font-weight:900;font-family:'Playfair Display',serif;">50,000+</div>
+        <div style="font-size:0.78rem;opacity:0.8;">Physical Books</div>
+      </div>
+      <div style="background:var(--card-bg);border-radius:16px;padding:24px;text-align:center;border:1px solid var(--border);">
+        <i class="fas fa-tablet-alt" style="font-size:2rem;margin-bottom:8px;color:var(--secondary);"></i>
+        <div style="font-size:1.5rem;font-weight:900;font-family:'Playfair Display',serif;color:var(--text);">15,000+</div>
+        <div style="font-size:0.78rem;color:var(--text2);">E-Books</div>
+      </div>
+      <div style="background:var(--card-bg);border-radius:16px;padding:24px;text-align:center;border:1px solid var(--border);">
+        <i class="fas fa-file-alt" style="font-size:2rem;margin-bottom:8px;color:var(--accent);"></i>
+        <div style="font-size:1.5rem;font-weight:900;font-family:'Playfair Display',serif;color:var(--text);">8,000+</div>
+        <div style="font-size:0.78rem;color:var(--text2);">Research Papers</div>
+      </div>
+      <div style="background:var(--card-bg);border-radius:16px;padding:24px;text-align:center;border:1px solid var(--border);">
+        <i class="fas fa-journal-whills" style="font-size:2rem;margin-bottom:8px;color:var(--gold);"></i>
+        <div style="font-size:1.5rem;font-weight:900;font-family:'Playfair Display',serif;color:var(--text);">200+</div>
+        <div style="font-size:0.78rem;color:var(--text2);">Journals</div>
+      </div>
+    </div>
+    <div class="library-grid" data-aos="fade-up">
+      <div class="book-card">
+        <div class="book-cover">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=280&q=80" alt="Book">
+          <span class="book-avail avail-yes">Available</span>
+        </div>
+        <div class="book-body">
+          <div class="book-category">Civil Engineering</div>
+          <h4>Structural Analysis & Design</h4>
+          <p class="book-author">Dr. Aung Kyaw Zin</p>
+        </div>
+      </div>
+      <div class="book-card">
+        <div class="book-cover">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&h=280&q=80" alt="Book">
+          <span class="book-avail avail-yes">Available</span>
+        </div>
+        <div class="book-body">
+          <div class="book-category">Electronics</div>
+          <h4>Digital Electronics Fundamentals</h4>
+          <p class="book-author">Prof. Myo Thant</p>
+        </div>
+      </div>
+      <div class="book-card">
+        <div class="book-cover">
+          <img src="https://images.unsplash.com/photo-1585776245991-cf89dd7fc73a?w=400&h=280&q=80" alt="Book">
+          <span class="book-avail avail-no">Borrowed</span>
+        </div>
+        <div class="book-body">
+          <div class="book-category">IT</div>
+          <h4>Introduction to Algorithms</h4>
+          <p class="book-author">Cormen et al.</p>
+        </div>
+      </div>
+      <div class="book-card">
+        <div class="book-cover">
+          <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=400&h=280&q=80" alt="Book">
+          <span class="book-avail avail-yes">Available</span>
+        </div>
+        <div class="book-body">
+          <div class="book-category">Mechanical</div>
+          <h4>Thermodynamics: An Engineering Approach</h4>
+          <p class="book-author">Cengel & Boles</p>
+        </div>
+      </div>
+      <div class="book-card">
+        <div class="book-cover">
+          <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=400&h=280&q=80" alt="Book">
+          <span class="book-avail avail-yes">Available</span>
+        </div>
+        <div class="book-body">
+          <div class="book-category">Electrical</div>
+          <h4>Power Systems Engineering</h4>
+          <p class="book-author">Glover & Sarma</p>
+        </div>
+      </div>
+      <div class="book-card">
+        <div class="book-cover">
+          <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&h=280&q=80" alt="Book">
+          <span class="book-avail avail-no">Borrowed</span>
+        </div>
+        <div class="book-body">
+          <div class="book-category">IT</div>
+          <h4>Machine Learning with Python</h4>
+          <p class="book-author">Aurélien Géron</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPUS LIFE -->
+<section id="campus">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <div>
+        <div class="section-tag"><i class="fas fa-heart"></i> Student Life</div>
+        <h2 class="section-title">Campus <span>Life</span></h2>
+        <p class="section-desc">Vibrant student life with clubs, sports, cultural events, and community activities at PU Maubin.</p>
+      </div>
+    </div>
+    <div class="campus-masonry" data-aos="fade-up">
+      <div class="campus-item"><img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=500&q=80" alt="Graduation"><div class="campus-overlay"><span>🎓 Convocation 2024</span></div></div>
+      <div class="campus-item"><img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=500&q=80" alt="Lab"><div class="campus-overlay"><span>🔬 Engineering Lab</span></div></div>
+      <div class="campus-item"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500&q=80" alt="Sports"><div class="campus-overlay"><span>⚽ Sports Day</span></div></div>
+      <div class="campus-item"><img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=500&q=80" alt="Lecture"><div class="campus-overlay"><span>📚 Lecture Hall</span></div></div>
+      <div class="campus-item"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=500&q=80" alt="Students"><div class="campus-overlay"><span>👨‍🎓 Student Club</span></div></div>
+      <div class="campus-item"><img src="https://images.unsplash.com/photo-1568667256549-094345857637?w=500&q=80" alt="Library"><div class="campus-overlay"><span>📖 Library Study</span></div></div>
+      <div class="campus-item"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=500&q=80" alt="Workshop"><div class="campus-overlay"><span>🔧 Workshop</span></div></div>
+      <div class="campus-item"><img src="https://images.unsplash.com/photo-1538688525198-9b88f6f53126?w=500&q=80" alt="Cultural"><div class="campus-overlay"><span>🎭 Cultural Event</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events" style="background:var(--bg2);">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <div>
+        <div class="section-tag"><i class="fas fa-calendar-alt"></i> Upcoming Events</div>
+        <h2 class="section-title">Events & <span>Activities</span></h2>
+      </div>
+    </div>
+    <div class="events-grid">
+      <div class="event-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="event-header">
+          <div class="event-date-big">20</div>
+          <div class="event-month">April 2025</div>
+          <span class="event-type-badge">Conference</span>
+        </div>
+        <div class="event-body">
+          <h3>Annual Engineering Symposium 2025</h3>
+          <div class="event-meta">
+            <span><i class="fas fa-map-marker-alt"></i> PU Maubin Main Auditorium</span>
+            <span><i class="fas fa-clock"></i> 8:00 AM – 5:00 PM</span>
+            <span><i class="fas fa-users"></i> 500+ Expected Attendees</span>
+          </div>
+          <div class="countdown" data-target="2025-04-20">
+            <div class="cd-unit"><span class="cd-num" id="cd1-d">87</span><span class="cd-label">Days</span></div>
+            <div class="cd-unit"><span class="cd-num" id="cd1-h">14</span><span class="cd-label">Hours</span></div>
+            <div class="cd-unit"><span class="cd-num" id="cd1-m">32</span><span class="cd-label">Mins</span></div>
+            <div class="cd-unit"><span class="cd-num" id="cd1-s">00</span><span class="cd-label">Secs</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="event-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="event-header" style="background:linear-gradient(135deg,#7C3AED,#EC4899);">
+          <div class="event-date-big">15</div>
+          <div class="event-month">March 2025</div>
+          <span class="event-type-badge">Workshop</span>
+        </div>
+        <div class="event-body">
+          <h3>Robotics & Automation Workshop</h3>
+          <div class="event-meta">
+            <span><i class="fas fa-map-marker-alt"></i> Electronics Lab, Block C</span>
+            <span><i class="fas fa-clock"></i> 9:00 AM – 4:00 PM</span>
+            <span><i class="fas fa-users"></i> 60 seats (limited)</span>
+          </div>
+          <div class="countdown" data-target="2025-03-15">
+            <div class="cd-unit"><span class="cd-num" id="cd2-d">51</span><span class="cd-label">Days</span></div>
+            <div class="cd-unit"><span class="cd-num" id="cd2-h">08</span><span class="cd-label">Hours</span></div>
+            <div class="cd-unit"><span class="cd-num" id="cd2-m">45</span><span class="cd-label">Mins</span></div>
+            <div class="cd-unit"><span class="cd-num" id="cd2-s">00</span><span class="cd-label">Secs</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="event-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="event-header" style="background:linear-gradient(135deg,#059669,#0891B2);">
+          <div class="event-date-big">05</div>
+          <div class="event-month">March 2025</div>
+          <span class="event-type-badge">Sports</span>
+        </div>
+        <div class="event-body">
+          <h3>Inter-Department Sports Tournament 2025</h3>
+          <div class="event-meta">
+            <span><i class="fas fa-map-marker-alt"></i> University Sports Ground</span>
+            <span><i class="fas fa-clock"></i> All Day Event</span>
+            <span><i class="fas fa-users"></i> All Students Welcome</span>
+          </div>
+          <div class="countdown" data-target="2025-03-05">
+            <div class="cd-unit"><span class="cd-num" id="cd3-d">41</span><span class="cd-label">Days</span></div>
+            <div class="cd-unit"><span class="cd-num" id="cd3-h">00</span><span class="cd-label">Hours</span></div>
+            <div class="cd-unit"><span class="cd-num" id="cd3-m">00</span><span class="cd-label">Mins</span></div>
+            <div class="cd-unit"><span class="cd-num" id="cd3-s">00</span><span class="cd-label">Secs</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" style="background:var(--bg);overflow:hidden;">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:50px;" data-aos="fade-up">
+      <div class="section-tag"><i class="fas fa-quote-left"></i> Alumni Voices</div>
+      <h2 class="section-title">What Our <span>Graduates</span> Say</h2>
+    </div>
+  </div>
+  <div class="testimonials-wrap">
+    <div class="testimonials-track">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"PU Maubin gave me the practical skills and theoretical foundation I needed. My civil engineering degree opened doors at Myanmar's top construction firms."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">KZ</div>
+          <div class="author-info"><strong>Ko Kyaw Zin</strong><span>B.E Civil Engineering '19 · Project Engineer, MTSH</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"The IT program at PU Maubin is genuinely world-class. The hands-on lab experience prepared me to work as a software developer from day one."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MS</div>
+          <div class="author-info"><strong>Ma Su Su</strong><span>B.E IT '21 · Software Developer, Yangon Tech</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Studying Electrical Engineering here was the best decision. The professors are brilliant and the curriculum is perfectly aligned with industry needs."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AT</div>
+          <div class="author-info"><strong>Aung Thu</strong><span>B.E Electrical '20 · Electrical Engineer, MEPE</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"The research opportunities at PU Maubin are exceptional. My thesis on renewable energy led to a scholarship for my master's degree abroad."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">NK</div>
+          <div class="author-info"><strong>Nay Khin</strong><span>M.E Electrical '22 · Researcher, NUS Singapore</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"PU Maubin gave me the practical skills and theoretical foundation I needed. My civil engineering degree opened doors at Myanmar's top construction firms."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">KZ</div>
+          <div class="author-info"><strong>Ko Kyaw Zin</strong><span>B.E Civil Engineering '19 · Project Engineer, MTSH</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"The IT program at PU Maubin is genuinely world-class. The hands-on lab experience prepared me to work as a software developer from day one."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MS</div>
+          <div class="author-info"><strong>Ma Su Su</strong><span>B.E IT '21 · Software Developer, Yangon Tech</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Studying Electrical Engineering here was the best decision. The professors are brilliant and the curriculum is perfectly aligned with industry needs."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AT</div>
+          <div class="author-info"><strong>Aung Thu</strong><span>B.E Electrical '20 · Electrical Engineer, MEPE</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"The research opportunities at PU Maubin are exceptional. My thesis on renewable energy led to a scholarship for my master's degree abroad."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">NK</div>
+          <div class="author-info"><strong>Nay Khin</strong><span>M.E Electrical '22 · Researcher, NUS Singapore</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMISSIONS -->
+<section id="admissions">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:60px;" data-aos="fade-up">
+      <div class="section-tag"><i class="fas fa-graduation-cap"></i> Join Us</div>
+      <h2 class="section-title">Admission <span>Process</span></h2>
+      <p class="section-desc" style="margin:0 auto;">Begin your journey towards a distinguished engineering career at Polytechnic University (Maubin).</p>
+    </div>
+    <div class="admission-steps" data-aos="fade-up">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-icon">📋</div>
+        <h3>Check Eligibility</h3>
+        <p>Must have passed Matriculation Exam with distinction in Science subjects (Physics, Chemistry, Mathematics).</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-icon">📝</div>
+        <h3>Submit Application</h3>
+        <p>Fill out the online application form and submit required documents including transcripts and ID.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-icon">📊</div>
+        <h3>Entrance Exam</h3>
+        <p>Take the university entrance examination covering Mathematics, Physics, and General Knowledge.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <div class="step-icon">✅</div>
+        <h3>Receive Offer</h3>
+        <p>Successful candidates receive admission offer letters and complete enrollment procedures.</p>
+      </div>
+    </div>
+    <div class="form-container" data-aos="fade-up">
+      <h3 style="font-size:1.3rem;font-weight:700;color:var(--text);margin-bottom:32px;"><i class="fas fa-file-alt" style="color:var(--secondary);"></i> Online Application Form</h3>
+      <div class="form-progress">
+        <div class="form-progress-fill" id="formProgressFill" style="width:25%;"></div>
+        <div class="prog-step"><div class="prog-dot active" id="step1dot">1</div><span>Personal Info</span></div>
+        <div class="prog-step"><div class="prog-dot" id="step2dot">2</div><span>Academic Info</span></div>
+        <div class="prog-step"><div class="prog-dot" id="step3dot">3</div><span>Program Choice</span></div>
+        <div class="prog-step"><div class="prog-dot" id="step4dot">4</div><span>Submit</span></div>
+      </div>
+      <div id="formStep1" class="form-step active">
+        <div class="form-grid">
+          <div class="form-group"><label>Full Name (Myanmar)</label><input type="text" placeholder="ကိုအောင်မင်း"></div>
+          <div class="form-group"><label>Full Name (English)</label><input type="text" placeholder="Ko Aung Min"></div>
+          <div class="form-group"><label>Date of Birth</label><input type="date"></div>
+          <div class="form-group"><label>Gender</label><select><option>Male</option><option>Female</option><option>Other</option></select></div>
+          <div class="form-group"><label>NRC Number</label><input type="text" placeholder="9/MGN(N)000000"></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+95 9 XXXXXXXXX"></div>
+          <div class="form-group full"><label>Home Address</label><textarea placeholder="Full address including township and region..."></textarea></div>
+        </div>
+        <div class="form-btns"><div></div><button class="btn-next" onclick="nextStep(2)">Next: Academic Info <i class="fas fa-arrow-right"></i></button></div>
+      </div>
+      <div id="formStep2" class="form-step">
+        <div class="form-grid">
+          <div class="form-group"><label>High School Name</label><input type="text" placeholder="Basic Education High School No. X"></div>
+          <div class="form-group"><label>Township / Region</label><input type="text" placeholder="Maubin, Ayeyarwady"></div>
+          <div class="form-group"><label>Matriculation Year</label><select><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option></select></div>
+          <div class="form-group"><label>Physics Grade</label><select><option>Distinction</option><option>Pass</option></select></div>
+          <div class="form-group"><label>Chemistry Grade</label><select><option>Distinction</option><option>Pass</option></select></div>
+          <div class="form-group"><label>Mathematics Grade</label><select><option>Distinction</option><option>Pass</option></select></div>
+          <div class="form-group full"><label>Previous Institution (if any)</label><input type="text" placeholder="Leave blank if first application"></div>
+        </div>
+        <div class="form-btns"><button class="btn-prev" onclick="nextStep(1)"><i class="fas fa-arrow-left"></i> Back</button><button class="btn-next" onclick="nextStep(3)">Next: Program Choice <i class="fas fa-arrow-right"></i></button></div>
+      </div>
+      <div id="formStep3" class="form-step">
+        <div class="form-grid">
+          <div class="form-group full"><label>First Choice Department</label><select><option>B.E Information Technology</option><option>B.E Civil Engineering</option><option>B.E Mechanical Engineering</option><option>B.E Electrical Engineering</option><option>B.E Electronic Engineering</option></select></div>
+          <div class="form-group full"><label>Second Choice Department</label><select><option>B.E Electrical Engineering</option><option>B.E Civil Engineering</option><option>B.E Mechanical Engineering</option><option>B.E Information Technology</option><option>B.E Electronic Engineering</option></select></div>
+          <div class="form-group"><label>Accommodation Needed?</label><select><option>Yes - University Hostel</option><option>No - External Residence</option></select></div>
+          <div class="form-group"><label>Scholarship Application</label><select><option>Applying for Scholarship</option><option>Self-funded</option></select></div>
+          <div class="form-group full"><label>Why do you want to study at PU Maubin?</label><textarea placeholder="Tell us about your motivation and career goals..."></textarea></div>
+        </div>
+        <div class="form-btns"><button class="btn-prev" onclick="nextStep(2)"><i class="fas fa-arrow-left"></i> Back</button><button class="btn-next" onclick="nextStep(4)">Review & Submit <i class="fas fa-check"></i></button></div>
+      </div>
+      <div id="formStep4" class="form-step">
+        <div style="text-align:center;padding:40px 0;">
+          <div style="width:80px;height:80px;background:linear-gradient(135deg,var(--secondary),var(--accent));border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:2rem;color:#fff;margin-bottom:24px;"><i class="fas fa-check"></i></div>
+          <h3 style="font-size:1.5rem;font-weight:700;color:var(--text);margin-bottom:12px;">Application Ready to Submit!</h3>
+          <p style="color:var(--text2);line-height:1.8;max-width:500px;margin:0 auto 32px;">Please review your information and click Submit Application. You will receive a confirmation email within 24 hours.</p>
+          <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+            <button class="btn-prev" onclick="nextStep(3)"><i class="fas fa-arrow-left"></i> Review Again</button>
+            <button class="btn-next" onclick="submitApp()"><i class="fas fa-paper-plane"></i> Submit Application</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI ASSISTANT -->
+<section id="ai-assistant">
+  <div class="container">
+    <div class="ai-container">
+      <div data-aos="fade-right">
+        <div class="section-tag"><i class="fas fa-robot"></i> AI-Powered</div>
+        <div class="ai-info">
+          <h2>Meet <span style="color:var(--secondary)">PU Assistant</span></h2>
+          <p>Your 24/7 intelligent university guide. Get instant answers about admissions, programs, scholarships, campus facilities, and more — powered by advanced AI.</p>
+          <div class="ai-features">
+            <div class="ai-feature"><div class="icon"><i class="fas fa-comments"></i></div><div><h4>Smart Responses</h4><p>Understands context and provides accurate university information.</p></div></div>
+            <div class="ai-feature"><div class="icon"><i class="fas fa-clock"></i></div><div><h4>24/7 Available</h4><p>Get help any time, day or night, including weekends.</p></div></div>
+            <div class="ai-feature"><div class="icon"><i class="fas fa-language"></i></div><div><h4>Bilingual</h4><p>Supports both English and Myanmar language queries.</p></div></div>
+            <div class="ai-feature"><div class="icon"><i class="fas fa-bolt"></i></div><div><h4>Instant Answers</h4><p>No waiting — get university information in seconds.</p></div></div>
+          </div>
+        </div>
+      </div>
+      <div data-aos="fade-left">
+        <div class="ai-chat-demo">
+          <div class="ai-chat-header">
+            <div class="ai-avatar"><i class="fas fa-robot"></i></div>
+            <div class="ai-header-info">
+              <h3>PU Maubin AI Assistant</h3>
+              <span>🟢 Online · Powered by AI</span>
+            </div>
+          </div>
+          <div class="ai-messages" id="aiMessages">
+            <div class="ai-msg bot">
+              <div class="msg-bubble">မင်္ဂလာပါ! Hello! I'm the PU Maubin AI Assistant. I can help you with information about our programs, admissions, scholarships, campus life, and more. How can I assist you today? 😊</div>
+              <div class="msg-time">Just now</div>
+            </div>
+          </div>
+          <div class="suggested-qs">
+            <button class="sq-btn" onclick="askQuestion('How can I apply to PU Maubin?')">📝 How to apply?</button>
+            <button class="sq-btn" onclick="askQuestion('What programs are available?')">📚 Programs?</button>
+            <button class="sq-btn" onclick="askQuestion('Are there scholarships available?')">🎓 Scholarships?</button>
+            <button class="sq-btn" onclick="askQuestion('What are the library opening hours?')">📖 Library hours?</button>
+          </div>
+          <div class="ai-input-area">
+            <input class="ai-input" id="aiInput" type="text" placeholder="Ask me anything about PU Maubin..." onkeypress="if(event.key==='Enter')sendAiMsg()">
+            <button class="ai-send" onclick="sendAiMsg()"><i class="fas fa-paper-plane"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:60px;" data-aos="fade-up">
+      <div class="section-tag"><i class="fas fa-envelope"></i> Get In Touch</div>
+      <h2 class="section-title">Contact <span>Us</span></h2>
+    </div>
+    <div class="contact-grid" data-aos="fade-up">
+      <div>
+        <h3>Reach Us Directly</h3>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div><h4>Address</h4><p>Polytechnic University (Maubin)<br>Maubin Township, Ayeyarwady Region<br>Myanmar</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-phone"></i></div>
+          <div><h4>Phone</h4><p>+95-45-24XXX<br>+95-45-24XXX (Admissions)</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div><h4>Email</h4><p>info@pu-maubin.edu.mm<br>admissions@pu-maubin.edu.mm</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-clock"></i></div>
+          <div><h4>Office Hours</h4><p>Monday – Friday: 9:00 AM – 4:30 PM<br>Saturday: 9:00 AM – 12:00 PM</p></div>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-telegram-plane"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+        </div>
+        <div class="map-container" style="margin-top:24px;">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30348.62!2d95.6536!3d16.7287!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30c1d3d7de1e3e33%3A0x1234567890abcdef!2sMaubin%2C%20Myanmar!5e0!3m2!1sen!2smm!4v1234567890" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3><i class="fas fa-paper-plane" style="color:var(--secondary);"></i> Send Us a Message</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+          <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your Name"></div>
+          <div class="form-group"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+          <div class="form-group"><label>Phone</label><input type="tel" placeholder="+95 9 XXXXXXXXX"></div>
+          <div class="form-group"><label>Subject</label><select><option>Admissions Inquiry</option><option>Academic Information</option><option>Scholarship Information</option><option>General Inquiry</option><option>Research Collaboration</option></select></div>
+        </div>
+        <div class="form-group" style="margin-bottom:20px;"><label>Message</label><textarea placeholder="How can we help you? Please describe your inquiry in detail..." style="min-height:150px;"></textarea></div>
+        <button class="btn-next" style="width:100%;" onclick="alert('Thank you for your message! We will reply within 1-2 business days.')"><i class="fas fa-paper-plane"></i> Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER WAVE -->
+<div class="wave-footer">
+  <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="display:block;height:60px;width:100%;">
+    <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="var(--footer-bg)"/>
+  </svg>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo-text">PU Maubin</div>
+          <p>Polytechnic University (Maubin) — A leading institution dedicated to excellence in engineering, technology, and innovation. Empowering the engineers and technologists of tomorrow's Myanmar since 1999.</p>
+          <div class="social-links">
+            <a href="#" class="social-link" style="border-color:rgba(255,255,255,0.1);color:var(--footer-text);"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link" style="border-color:rgba(255,255,255,0.1);color:var(--footer-text);"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-link" style="border-color:rgba(255,255,255,0.1);color:var(--footer-text);"><i class="fab fa-telegram-plane"></i></a>
+            <a href="#" class="social-link" style="border-color:rgba(255,255,255,0.1);color:var(--footer-text);"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>University</h4>
+          <ul>
+            <li><a href="#about"><i class="fas fa-chevron-right" style="font-size:0.65rem;"></i> About Us</a></li>
+            <li><a href="#about"><i class="fas fa-chevron-right" style="font-size:0.65rem;"></i> Leadership</a></li>
+            <li><a href="#achievements"><i class="fas fa-chevron-right" style="font-size:0.65rem;"></i> Achievements</a></li>
+            <li><a href="#contact"><i class="fas fa-chevron-right" style="font-size:0.65rem;"></i> Careers</a></li>
+            <li><a href="#virtual-tour"><i class="fas fa-chevron-right" style="font-size:0.65rem;"></i> Virtual Tour</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Academics</h4>
+          <ul>
+            <li><a href="#programs"><i class="fas fa-chevron-right" style="font-size:0.65rem;"></i> B.E Programs</a></li>
+            <li><a href="#programs"><i class="fas fa-chevron-right" style="font-size:0.65rem;"></i> M.E Programs</a></li>
+            <li><a href="#programs"><i class="fas fa-chevron-right" style="font-size:0.65rem;"></i> Diploma</a></li>
+            <li><a href="#research"><i class="fas fa-chevron-right" style="font-size:0.65rem;"></i> Research</a></li>
+            <li><a href="#library"><i class="fas fa-chevron-right" style="font-size:0.65rem;"></i> Library</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Student Services</h4>
+          <ul>
+            <li><a href="#admissions"><i class="fas fa-chevron-right" style="font-size:0.65rem;"></i> Admissions</a></li>
+            <li><a href="#admissions"><i class="fas fa-chevron-right" style="font-size:0.65rem;"></i> Scholarships</a></li>
+            <li><a href="#campus"><i class="fas fa-chevron-right" style="font-size:0.65rem;"></i> Campus Life</a></li>
+            <li><a href="#events"><i class="fas fa-chevron-right" style="font-size:0.65rem;"></i> Events</a></li>
+            <li><a href="#contact"><i class="fas fa-chevron-right" style="font-size:0.65rem;"></i> Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© 2025 Polytechnic University (Maubin). All Rights Reserved. Made with ❤️ for Myanmar Engineering Education.</p>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+
+<!-- FLOATING AI WIDGET -->
+<div id="ai-widget">
+  <div class="ai-widget-popup" id="aiWidgetPopup">
+    <div class="widget-header">
+      <h4>🤖 PU Maubin Assistant</h4>
+      <button class="widget-close" onclick="toggleWidget()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="widget-msgs" id="widgetMsgs">
+      <div class="widget-msg bot">Hi! 👋 How can I help you with PU Maubin today?</div>
+    </div>
+    <div class="widget-input-row">
+      <input class="widget-input" id="widgetInput" placeholder="Ask a question..." onkeypress="if(event.key==='Enter')sendWidgetMsg()">
+      <button class="widget-send" onclick="sendWidgetMsg()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+  <button class="ai-fab" onclick="toggleWidget()"><i class="fas fa-robot"></i></button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+// INIT AOS
+AOS.init({duration:700,once:true,easing:'ease-out-cubic'});
+
+// LOADER
+window.addEventListener('load',()=>{
+  setTimeout(()=>{document.getElementById('loader').classList.add('hidden');},1800);
+});
+
+// THEME
+let dark=false;
+function toggleTheme(){
+  dark=!dark;
+  document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+  document.getElementById('themeIcon').className=dark?'fas fa-sun':'fas fa-moon';
+}
+
+// NAVBAR SCROLL
+window.addEventListener('scroll',()=>{
+  const nav=document.getElementById('navbar');
+  const bt=document.getElementById('backTop');
+  if(window.scrollY>80){nav.classList.add('scrolled');}else{nav.classList.remove('scrolled');}
+  if(window.scrollY>400){bt.classList.add('visible');}else{bt.classList.remove('visible');}
+});
+
+// MOBILE MENU
+function toggleMobile(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// PARTICLES
+(function(){
+  const container=document.getElementById('particles');
+  const colors=['rgba(37,99,235,0.4)','rgba(6,182,212,0.4)','rgba(245,158,11,0.3)','rgba(255,255,255,0.2)'];
+  for(let i=0;i<20;i++){
+    const p=document.createElement('div');
+    const size=Math.random()*30+10;
+    p.className='particle';
+    p.style.cssText=`width:${size}px;height:${size}px;left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${Math.random()*15+8}s;animation-delay:${Math.random()*10}s;`;
+    container.appendChild(p);
+  }
+})();
+
+// TYPING ANIMATION
+const phrases=["Empowering Future Engineers","Advancing Technology & Innovation","Building Myanmar's Digital Future","Excellence in Engineering Education"];
+let pi=0,ci=0,deleting=false;
+function typeText(){
+  const el=document.getElementById('typingText');
+  const current=phrases[pi];
+  if(!deleting){
+    el.innerHTML=current.substring(0,ci+1)+'<span class="typing-cursor">|</span>';
+    ci++;
+    if(ci===current.length){deleting=true;setTimeout(typeText,2000);return;}
+  }else{
+    el.innerHTML=current.substring(0,ci-1)+'<span class="typing-cursor">|</span>';
+    ci--;
+    if(ci===0){deleting=false;pi=(pi+1)%phrases.length;}
+  }
+  setTimeout(typeText,deleting?60:90);
+}
+typeText();
+
+// COUNT UP ANIMATION
+function animateCounters(){
+  document.querySelectorAll('[data-count],.counter[data-count]').forEach(el=>{
+    const target=parseInt(el.getAttribute('data-count'));
+    const suffix=el.getAttribute('data-count').includes('+')?'+':'';
+    let current=0;
+    const duration=2000;
+    const step=target/(duration/16);
+    const timer=setInterval(()=>{
+      current+=step;
+      if(current>=target){current=target;clearInterval(timer);}
+      el.textContent=Math.floor(current).toLocaleString()+(target>100?'+':'');
+    },16);
+  });
+}
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){animateCounters();observer.disconnect();}});
+},{threshold:0.3});
+const heroStats=document.querySelector('.hero-stats');
+if(heroStats)observer.observe(heroStats);
+const achiev=document.querySelector('#achievements');
+if(achiev){
+  const achObserver=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.querySelectorAll('.counter[data-count]').forEach(el=>{
+          const target=parseInt(el.getAttribute('data-count'));
+          let current=0;
+          const step=target/80;
+          const timer=setInterval(()=>{
+            current+=step;
+            if(current>=target){current=target;clearInterval(timer);}
+            el.textContent=Math.floor(current).toLocaleString()+'+';
+          },25);
+        });
+        achObserver.disconnect();
+      }
+    });
+  },{threshold:0.3});
+  achObserver.observe(achiev);
+}
+
+// PROGRAMS FILTER
+function filterPrograms(cat){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+  document.querySelectorAll('.program-card').forEach(c=>{
+    if(cat==='all'||c.getAttribute('data-category')===cat){
+      c.style.display='block';
+      c.style.animation='fadeInUp 0.4s ease both';
+    }else{c.style.display='none';}
+  });
+}
+
+// ADMISSION FORM
+let curStep=1;
+function nextStep(step){
+  document.getElementById('formStep'+curStep).classList.remove('active');
+  document.getElementById('formStep'+step).classList.add('active');
+  for(let i=1;i<=4;i++){
+    const dot=document.getElementById('step'+i+'dot');
+    if(i<step){dot.className='prog-dot done';dot.innerHTML='<i class="fas fa-check"></i>';}
+    else if(i===step){dot.className='prog-dot active';dot.textContent=i;}
+    else{dot.className='prog-dot';dot.textContent=i;}
+  }
+  document.getElementById('formProgressFill').style.width=((step-1)/3*100)+'%';
+  curStep=step;
+}
+function submitApp(){
+  alert('🎉 Application submitted successfully!\n\nApplication ID: PUM-2025-' + Math.floor(Math.random()*9000+1000) + '\n\nYou will receive a confirmation email within 24 hours. Good luck!');
+  nextStep(1);
+}
+
+// AI CHAT RESPONSES
+const aiResponses={
+  'apply':['To apply to PU Maubin:\n1. Check eligibility (Matriculation with Distinction in Science)\n2. Fill the online application form above\n3. Prepare required documents (NRC, Matriculation certificate, photos)\n4. Take the entrance examination\n5. Await offer letter\n\nApplications for 2025-2026 are now open! 🎓','You can apply online using the application form in the Admissions section. The deadline is usually February of each year. Make sure you have passed Matriculation with Distinction in Physics, Chemistry, and Mathematics.'],
+  'program':['PU Maubin offers these B.E programs:\n• Civil Engineering (5 years)\n• Mechanical Engineering (5 years)\n• Electrical Engineering (5 years)\n• Electronic Engineering (5 years)\n• Information Technology (4 years)\n\nWe also offer M.E Postgraduate and Diploma programs! 📚','Our most popular program is Information Technology (B.E IT) with 350 seats. Civil and Electrical Engineering are also highly sought after.'],
+  'scholarship':['PU Maubin offers several scholarships:\n🏆 STEM Excellence Scholarship - Full tuition + accommodation\n📚 Merit Scholarship - 50% tuition reduction\n🌟 Regional Scholarship - For Ayeyarwady Region students\n\nApply through the Admissions office by March 31, 2025!','Scholarship applications are now open! Contact admissions@pu-maubin.edu.mm for details.'],
+  'library':['The PU Maubin Library is open:\n📅 Monday-Friday: 8:00 AM - 8:00 PM\n📅 Saturday: 8:00 AM - 5:00 PM\n📅 Sunday: Closed\n\nWe have 50,000+ books, 15,000+ e-books, and 8,000+ research papers! 📖','Our digital library is accessible 24/7 online through the student portal. Physical library hours are Mon-Fri 8AM-8PM, Sat 8AM-5PM.'],
+  'default':["I'm happy to help! I can answer questions about:\n• Admissions & Applications\n• Academic Programs\n• Scholarships\n• Library & Resources\n• Campus Life & Events\n• Research Programs\n\nWhat would you like to know? 😊","Great question! Please ask me about our programs, admissions process, campus facilities, or anything else about PU Maubin. I'm here to help! 🎓"]
+};
+function getAiReply(msg){
+  msg=msg.toLowerCase();
+  if(msg.includes('apply')||msg.includes('admission')||msg.includes('enroll'))return aiResponses.apply[Math.floor(Math.random()*aiResponses.apply.length)];
+  if(msg.includes('program')||msg.includes('course')||msg.includes('study')||msg.includes('department'))return aiResponses.program[Math.floor(Math.random()*aiResponses.program.length)];
+  if(msg.includes('scholarship')||msg.includes('fee')||msg.includes('financial'))return aiResponses.scholarship[Math.floor(Math.random()*aiResponses.scholarship.length)];
+  if(msg.includes('library')||msg.includes('book')||msg.includes('hour'))return aiResponses.library[Math.floor(Math.random()*aiResponses.library.length)];
+  return aiResponses.default[Math.floor(Math.random()*aiResponses.default.length)];
+}
+function sendAiMsg(){
+  const input=document.getElementById('aiInput');
+  const msg=input.value.trim();
+  if(!msg)return;
+  input.value='';
+  const msgs=document.getElementById('aiMessages');
+  msgs.innerHTML+=`<div class="ai-msg user"><div class="msg-bubble">${msg}</div><div class="msg-time">Just now</div></div>`;
+  msgs.innerHTML+=`<div class="ai-msg bot"><div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div>`;
+  msgs.scrollTop=msgs.scrollHeight;
+  setTimeout(()=>{
+    const typing=msgs.querySelector('.typing-indicator');
+    if(typing)typing.parentElement.remove();
+    const reply=getAiReply(msg);
+    msgs.innerHTML+=`<div class="ai-msg bot" style="animation:slideIn 0.3s ease"><div class="msg-bubble">${reply.replace(/\n/g,'<br>')}</div><div class="msg-time">Just now</div></div>`;
+    msgs.scrollTop=msgs.scrollHeight;
+  },1200);
+}
+function askQuestion(q){document.getElementById('aiInput').value=q;sendAiMsg();}
+
+// WIDGET AI
+function toggleWidget(){
+  document.getElementById('aiWidgetPopup').classList.toggle('open');
+}
+function sendWidgetMsg(){
+  const input=document.getElementById('widgetInput');
+  const msg=input.value.trim();
+  if(!msg)return;
+  input.value='';
+  const msgs=document.getElementById('widgetMsgs');
+  msgs.innerHTML+=`<div class="widget-msg user">${msg}</div>`;
+  msgs.innerHTML+=`<div class="widget-msg bot"><i class="fas fa-spinner fa-spin"></i></div>`;
+  msgs.scrollTop=msgs.scrollHeight;
+  setTimeout(()=>{
+    const dots=msgs.querySelector('.fa-spinner');
+    if(dots)dots.parentElement.remove();
+    msgs.innerHTML+=`<div class="widget-msg bot">${getAiReply(msg).split('\n')[0]}</div>`;
+    msgs.scrollTop=msgs.scrollHeight;
+  },1000);
+}
+
+// COUNTDOWN TIMERS
+function updateCountdowns(){
+  const targets=[
+    {date:'2025-04-20',d:'cd1-d',h:'cd1-h',m:'cd1-m',s:'cd1-s'},
+    {date:'2025-03-15',d:'cd2-d',h:'cd2-h',m:'cd2-m',s:'cd2-s'},
+    {date:'2025-03-05',d:'cd3-d',h:'cd3-h',m:'cd3-m',s:'cd3-s'}
+  ];
+  targets.forEach(t=>{
+    const diff=new Date(t.date)-new Date();
+    if(diff>0){
+      const d=Math.floor(diff/86400000);
+      const h=Math.floor((diff%86400000)/3600000);
+      const m=Math.floor((diff%3600000)/60000);
+      const s=Math.floor((diff%60000)/1000);
+      ['d','h','m','s'].forEach(k=>{
+        const el=document.getElementById(t[k]);
+        if(el)el.textContent=String(eval(k)).padStart(2,'0');
+      });
+    }
+  });
+}
+updateCountdowns();
+setInterval(updateCountdowns,1000);
+
+// SMOOTH ACTIVE NAV LINKS
+const sections=document.querySelectorAll('section[id]');
+window.addEventListener('scroll',()=>{
+  let current='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-120)current=s.id;});
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.classList.remove('active');
+    if(a.getAttribute('href')==='#'+current)a.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
+<!-- HTMLEOF
+echo "File created successfully"
+wc -c /mnt/user-data/outputs/polytechnic_university_maubin.html
+Output
+
+Command argument is 118_160 bytes, exceeding the 100_000-byte per-argument limit. For large content, pipe via stdin or use a file-write API instead of embedding the content inline in the command. Argument preview: 'cat > /mnt/user-data/outputs/polytechnic_university_maubin.html << \'HTMLEOF\'\n<!DOCTYPE html>\n<html lang="en" data-theme="light">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=devi'
+Done -->

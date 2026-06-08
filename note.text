@@ -1,0 +1,74 @@
+<!-- ══════════════════════════════════════════════
+     PAGE 4 — Year 2–5 Application Letters (Summary)
+══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-badge">ဒုတိယနှစ် မှ ပဉ္စမနှစ် — Application Letters (Years 2–5)</div>
+
+  <div class="year-cards">
+
+    <!-- Year 2 -->
+    <div class="year-card">
+      <div class="year-tag">ဒုတိယနှစ်</div>
+      <div class="year-sub">Second Year — B.C.Sc / B.C.Tech (၄ နှစ်) &nbsp;|&nbsp; ၂၀၂၅–၂၀၂၆</div>
+      <div class="field"><label>ကျောင်းသား / ကျောင်းသူ အမည်</label><input type="text" class="line"></div>
+      <div class="form-grid form-grid-2" style="margin-top:8px;">
+        <div class="field"><label>ခုံအမှတ်</label><input type="text" class="line"></div>
+        <div class="field"><label>ရောက်ရှိသည့် ပညာသင်နှစ်</label><input type="text" class="line"></div>
+      </div>
+      <div class="fee-row">သင်တန်းကြေး — <span class="fee-highlight">K 2,000/- တစ်လ</span></div>
+      <div class="sig-row" style="margin-top:1rem; grid-template-columns:1fr 1fr; gap:1rem;">
+        <div class="sig-block"><input type="text" class="sig-line-input" placeholder="(လက်မှတ်)"><p>မိဘ / အုပ်ထိန်းသူ</p></div>
+        <div class="sig-block"><input type="text" class="sig-line-input" placeholder="(လက်မှတ်)"><p>ကျောင်းသား / ကျောင်းသူ</p></div>
+      </div>
+    </div>
+
+    <!-- Year 3 -->
+    <div class="year-card">
+      <div class="year-tag">တတိယနှစ်</div>
+      <div class="year-sub">Third Year — B.C.Sc / B.C.Tech (၅ နှစ်) &nbsp;|&nbsp; ၂၀၂၅–၂၀၂၆</div>
+      <div class="field"><label>ကျောင်းသား / ကျောင်းသူ အမည်</label><input type="text" class="line"></div>
+      <div class="form-grid form-grid-2" style="margin-top:8px;">
+        <div class="field"><label>ခုံအမှတ်</label><input type="text" class="line"></div>
+        <div class="field"><label>ရောက်ရှိသည့် ပညာသင်နှစ်</label><input type="text" class="line"></div>
+      </div>
+      <div class="fee-row">သင်တန်းကြေး — <span class="fee-highlight">K 2,500/- တစ်လ</span></div>
+      <div class="sig-row" style="margin-top:1rem; grid-template-columns:1fr 1fr; gap:1rem;">
+        <div class="sig-block"><input type="text" class="sig-line-input" placeholder="(လက်မှတ်)"><p>မိဘ / အုပ်ထိန်းသူ</p></div>
+        <div class="sig-block"><input type="text" class="sig-line-input" placeholder="(လက်မှတ်)"><p>ကျောင်းသား / ကျောင်းသူ</p></div>
+      </div>
+    </div>
+
+    <!-- Year 4 -->
+    <div class="year-card">
+      <div class="year-tag">စတုတ္ထနှစ်</div>
+      <div class="year-sub">Fourth Year — B.C.Sc / B.C.Tech (၅ နှစ်) &nbsp;|&nbsp; ၂၀၂၅–၂၀၂၆</div>
+      <div class="field"><label>ကျောင်းသား / ကျောင်းသူ အမည်</label><input type="text" class="line"></div>
+      <div class="form-grid form-grid-2" style="margin-top:8px;">
+        <div class="field"><label>ခုံအမှတ်</label><input type="text" class="line"></div>
+        <div class="field"><label>ရောက်ရှိသည့် ပညာသင်နှစ်</label><input type="text" class="line"></div>
+      </div>
+      <div class="fee-row">သင်တန်းကြေး — <span class="fee-highlight">K 3,000/- တစ်လ</span></div>
+      <div class="sig-row" style="margin-top:1rem; grid-template-columns:1fr 1fr; gap:1rem;">
+        <div class="sig-block"><input type="text" class="sig-line-input" placeholder="(လက်မှတ်)"><p>မိဘ / အုပ်ထိန်းသူ</p></div>
+        <div class="sig-block"><input type="text" class="sig-line-input" placeholder="(လက်မှတ်)"><p>ကျောင်းသား / ကျောင်းသူ</p></div>
+      </div>
+    </div>
+
+    <!-- Year 5 -->
+    <div class="year-card">
+      <div class="year-tag">ပဉ္စမနှစ်</div>
+      <div class="year-sub">Fifth Year — B.C.Sc / B.C.Tech (၅ နှစ်) &nbsp;|&nbsp; POLYTECHNIC UNIVERSITY (မအောင်)</div>
+      <div class="field"><label>ကျောင်းသား / ကျောင်းသူ အမည်</label><input type="text" class="line"></div>
+      <div class="form-grid form-grid-2" style="margin-top:8px;">
+        <div class="field"><label>ခုံအမှတ်</label><input type="text" class="line"></div>
+        <div class="field"><label>ရောက်ရှိသည့် ပညာသင်နှစ်</label><input type="text" class="line"></div>
+      </div>
+      <div class="fee-row">သင်တန်းကြေး — <span class="fee-highlight">K 3,000/- တစ်လ</span></div>
+      <div class="sig-row" style="margin-top:1rem; grid-template-columns:1fr 1fr; gap:1rem;">
+        <div class="sig-block"><input type="text" class="sig-line-input" placeholder="(လက်မှတ်)"><p>မိဘ / အုပ်ထိန်းသူ</p></div>
+        <div class="sig-block"><input type="text" class="sig-line-input" placeholder="(လက်မှတ်)"><p>ကျောင်းသား / ကျောင်းသူ</p></div>
+      </div>
+    </div>
+
+  </div>
+</div>

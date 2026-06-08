@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Polytechnic University Maubin</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --navy:    #0b1e3d;
+      --gold:    #c9922a;
+      --gold-lt: #e8b44a;
+      --cream:   #f8f4ee;
+      --mid:     #2c4a72;
+      --light:   #dce8f5;
+    }
+
+    * { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background: #fff;
+      color: #222;
+    }
+
+    h1,h2,h3,.display-font { font-family: 'Playfair Display', serif; }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      background: var(--navy);
+      font-size: .82rem;
+      padding: .45rem 0;
+      color: rgba(255,255,255,.75);
+    }
+    .topbar a { color: var(--gold-lt); text-decoration: none; }
+    .topbar a:hover { color: #fff; }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background: #fff;
+      box-shadow: 0 2px 12px rgba(0,0,0,.10);
+      padding: .7rem 0;
+    }
+    .navbar-brand img { height: 56px; }
+    .navbar-brand .brand-text { line-height: 1.2; }
+    .navbar-brand .brand-text span:first-child {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--navy);
+    }
+    .navbar-brand .brand-text span:last-child {
+      font-size: .78rem;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+    .nav-link {
+      font-weight: 600;
+      font-size: .88rem;
+      color: var(--navy) !important;
+      letter-spacing: .03em;
+      padding: .5rem .9rem !important;
+      transition: color .2s;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--gold) !important; }
+    .navbar-toggler { border-color: var(--navy); }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%230b1e3d' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+    .btn-apply {
+      background: var(--gold);
+      color: #fff !important;
+      border-radius: 4px;
+      font-size: .85rem;
+      padding: .45rem 1.1rem !important;
+      transition: background .2s;
+    }
+    .btn-apply:hover { background: #a87522; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--mid) 60%, #1a3a60 100%);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    /* diagonal gold accent */
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 520px; height: 520px;
+      border-radius: 50%;
+      border: 60px solid rgba(201,146,42,.12);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(201,146,42,.2);
+      border: 1px solid var(--gold);
+      color: var(--gold-lt);
+      font-size: .78rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .35rem .9rem;
+      border-radius: 2px;
+      margin-bottom: 1.4rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      color: #fff;
+      line-height: 1.12;
+      margin-bottom: 1rem;
+    }
+    .hero h1 em { color: var(--gold-lt); font-style: normal; }
+    .hero p.lead {
+      color: rgba(255,255,255,.82);
+      font-size: 1.08rem;
+      max-width: 520px;
+      line-height: 1.7;
+    }
+    .hero-cta .btn-primary-gold {
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      padding: .75rem 2rem;
+      font-weight: 700;
+      border-radius: 4px;
+      font-size: .95rem;
+      transition: background .2s, transform .15s;
+    }
+    .hero-cta .btn-primary-gold:hover { background: #a87522; transform: translateY(-1px); }
+    .hero-cta .btn-outline-white {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,.45);
+      padding: .72rem 1.8rem;
+      font-weight: 600;
+      border-radius: 4px;
+      font-size: .95rem;
+      transition: border-color .2s, background .2s;
+    }
+    .hero-cta .btn-outline-white:hover { border-color: #fff; background: rgba(255,255,255,.08); }
+    .hero-stats { margin-top: 3rem; }
+    .hero-stats .stat-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--gold-lt);
+      line-height: 1;
+    }
+    .hero-stats .stat-lbl {
+      font-size: .78rem;
+      color: rgba(255,255,255,.65);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-top: .2rem;
+    }
+    .hero-stats .divider {
+      width: 1px; background: rgba(255,255,255,.2); align-self: stretch;
+    }
+
+    /* hero image card */
+    .hero-img-wrap {
+      position: relative; z-index: 2;
+    }
+    .hero-img-card {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 32px 72px rgba(0,0,0,.45);
+    }
+    .hero-img-card img { width: 100%; display: block; border-radius: 8px 8px 0 0; }
+    .hero-img-footer {
+      padding: 1rem 1.25rem;
+      background: rgba(201,146,42,.15);
+    }
+    .hero-img-footer p { color: rgba(255,255,255,.85); font-size: .85rem; margin: 0; }
+
+    /* ── ANNOUNCEMENT TICKER ── */
+    .ticker-bar {
+      background: var(--gold);
+      padding: .55rem 0;
+      overflow: hidden;
+    }
+    .ticker-label {
+      background: var(--navy);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: .15rem .85rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ticker-track {
+      display: flex;
+      white-space: nowrap;
+      animation: ticker 28s linear infinite;
+    }
+    .ticker-track span {
+      font-size: .85rem;
+      color: var(--navy);
+      font-weight: 700;
+      margin-right: 3rem;
+    }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── SECTION COMMON ── */
+    .section-label {
+      font-size: .75rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      color: var(--navy);
+      line-height: 1.2;
+    }
+    .underline-gold {
+      display: inline-block;
+      position: relative;
+    }
+    .underline-gold::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -6px;
+      width: 60%; height: 3px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    /* ── ABOUT ── */
+    .about-section { padding: 5rem 0; background: var(--cream); }
+    .about-img-wrap { position: relative; }
+    .about-img-wrap img {
+      border-radius: 8px;
+      box-shadow: 0 16px 48px rgba(0,0,0,.15);
+      width: 100%;
+    }
+    .about-badge {
+      position: absolute;
+      bottom: -24px; right: -16px;
+      background: var(--gold);
+      color: #fff;
+      padding: 1.1rem 1.4rem;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,.18);
+    }
+    .about-badge .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .about-badge .lbl { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; opacity: .9; }
+    .about-feat-item { display: flex; gap: .9rem; align-items: flex-start; margin-bottom: 1.2rem; }
+    .about-feat-icon {
+      width: 44px; height: 44px;
+      background: rgba(11,30,61,.08);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--navy); font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    /* ── PROGRAMS ── */
+    .programs-section { padding: 5rem 0; }
+    .prog-card {
+      border: 1px solid #e0e8f2;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform .25s, box-shadow .25s;
+      height: 100%;
+    }
+    .prog-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,.12); }
+    .prog-card-img {
+      height: 160px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+    }
+    .prog-card-body { padding: 1.4rem; }
+    .prog-card-body h5 { color: var(--navy); font-weight: 700; font-size: 1rem; margin-bottom: .5rem; }
+    .prog-card-body p { font-size: .87rem; color: #555; line-height: 1.6; margin-bottom: 1rem; }
+    .prog-link { font-size: .82rem; color: var(--gold); font-weight: 700; text-decoration: none; }
+    .prog-link:hover { color: var(--navy); }
+    .prog-link i { font-size: .7rem; }
+
+    /* ── NEWS ── */
+    .news-section { padding: 5rem 0; background: var(--cream); }
+    .news-card {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,.07);
+      transition: transform .25s, box-shadow .25s;
+      height: 100%;
+    }
+    .news-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,.13); }
+    .news-card-img {
+      height: 170px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.6rem;
+    }
+    .news-body { padding: 1.3rem; }
+    .news-date { font-size: .75rem; color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+    .news-body h6 { color: var(--navy); font-weight: 700; margin: .4rem 0 .6rem; font-size: .97rem; line-height: 1.45; }
+    .news-body p { font-size: .84rem; color: #666; line-height: 1.6; margin: 0; }
+
+    /* ── EVENTS ── */
+    .events-section { padding: 5rem 0; }
+    .event-item {
+      display: flex; gap: 1.1rem; align-items: flex-start;
+      padding: 1.1rem 0;
+      border-bottom: 1px solid #eef2f8;
+    }
+    .event-item:last-child { border: none; }
+    .event-date-box {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 8px;
+      min-width: 54px;
+      text-align: center;
+      padding: .5rem .4rem;
+      flex-shrink: 0;
+    }
+    .event-date-box .day { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; line-height: 1; }
+    .event-date-box .mon { font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; color: var(--gold-lt); }
+    .event-info h6 { color: var(--navy); font-size: .93rem; font-weight: 700; margin-bottom: .25rem; }
+    .event-info p { font-size: .82rem; color: #666; margin: 0; }
+    .event-info .badge-loc { font-size: .72rem; background: var(--light); color: var(--navy); border-radius: 3px; padding: .15rem .5rem; margin-top: .3rem; display: inline-block; }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: linear-gradient(100deg, var(--navy) 0%, var(--mid) 100%);
+      padding: 5rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute; top: -60px; right: -60px;
+      width: 340px; height: 340px;
+      border-radius: 50%;
+      border: 50px solid rgba(201,146,42,.15);
+    }
+    .cta-banner h2 { color: #fff; }
+    .cta-banner p { color: rgba(255,255,255,.78); }
+    .btn-gold-solid {
+      background: var(--gold); color: #fff; border: none;
+      padding: .78rem 2.1rem; font-weight: 700; border-radius: 4px;
+      transition: background .2s, transform .15s;
+    }
+    .btn-gold-solid:hover { background: #a87522; transform: translateY(-1px); color: #fff; }
+    .btn-outline-wh {
+      background: transparent; color: #fff;
+      border: 2px solid rgba(255,255,255,.5);
+      padding: .75rem 1.9rem; font-weight: 600; border-radius: 4px;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-outline-wh:hover { border-color: #fff; background: rgba(255,255,255,.08); color: #fff; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #07152b;
+      color: rgba(255,255,255,.72);
+      padding: 4rem 0 0;
+    }
+    footer h5 {
+      font-family: 'Playfair Display', serif;
+      color: #fff; font-size: 1.05rem;
+      margin-bottom: 1.2rem;
+    }
+    footer a { color: rgba(255,255,255,.6); text-decoration: none; font-size: .87rem; display: block; margin-bottom: .45rem; transition: color .2s; }
+    footer a:hover { color: var(--gold-lt); }
+    .footer-brand { font-family: 'Playfair Display', serif; color: #fff; font-size: 1.3rem; font-weight: 900; }
+    .footer-social a {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.2);
+      color: rgba(255,255,255,.7) !important;
+      margin-right: .4rem;
+      font-size: 1rem;
+      transition: background .2s, border-color .2s;
+    }
+    .footer-social a:hover { background: var(--gold); border-color: var(--gold); color: #fff !important; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding: 1.1rem 0;
+      margin-top: 3rem;
+    }
+    .footer-bottom p { font-size: .8rem; color: rgba(255,255,255,.4); margin: 0; }
+
+    /* ── BACK TO TOP ── */
+    #backTop {
+      position: fixed; bottom: 28px; right: 28px;
+      background: var(--gold); color: #fff;
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      border: none;
+      font-size: 1.1rem;
+      display: none;
+      align-items: center; justify-content: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,.25);
+      transition: background .2s, transform .15s;
+      z-index: 999;
+      cursor: pointer;
+    }
+    #backTop.show { display: flex; }
+    #backTop:hover { background: var(--navy); transform: translateY(-2px); }
+
+    /* ── RESPONSIVE TWEAKS ── */
+    @media (max-width: 991px) {
+      .hero { min-height: auto; padding: 5rem 0 3.5rem; }
+      .hero-img-wrap { margin-top: 2.5rem; }
+      .about-badge { right: 0; }
+    }
+    @media (max-width: 767px) {
+      .topbar .d-flex { flex-direction: column; gap: .3rem; }
+      .hero-stats .divider { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ TOPBAR ══════════════ -->
+<div class="topbar d-none d-md-block">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center">
+      <div class="d-flex gap-3">
+        <span><i class="bi bi-envelope me-1"></i><a href="mailto:info@pum.edu.mm">info@pum.edu.mm</a></span>
+        <span><i class="bi bi-telephone me-1"></i>+95 44 123 4567</span>
+        <span><i class="bi bi-geo-alt me-1"></i>Maubin, Ayeyarwady Region, Myanmar</span>
+      </div>
+      <div class="d-flex gap-3">
+        <a href="#"><i class="bi bi-facebook"></i></a>
+        <a href="#"><i class="bi bi-twitter-x"></i></a>
+        <a href="#"><i class="bi bi-youtube"></i></a>
+        <a href="#">Student Portal</a>
+        <a href="#">E-Library</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ NAVBAR ══════════════ -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-3" href="#">
+      <!-- Logo placeholder -->
+      <div style="width:52px;height:52px;background:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <span style="color:var(--gold);font-family:'Playfair Display',serif;font-weight:900;font-size:1.1rem;">P</span>
+      </div>
+      <div class="brand-text d-flex flex-column">
+        <span>Polytechnic University</span>
+        <span>Maubin &nbsp;|&nbsp; မော်ဘင် နည်းပညာ တက္ကသိုလ်</span>
+      </div>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+        <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Programs</a>
+          <ul class="dropdown-menu border-0 shadow">
+            <li><a class="dropdown-item" href="#">Civil Engineering</a></li>
+            <li><a class="dropdown-item" href="#">Electrical Engineering</a></li>
+            <li><a class="dropdown-item" href="#">Mechanical Engineering</a></li>
+            <li><a class="dropdown-item" href="#">Electronic Engineering</a></li>
+            <li><a class="dropdown-item" href="#">Information Technology</a></li>
+            <li><a class="dropdown-item" href="#">Chemical Engineering</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="#news">News</a></li>
+        <li class="nav-item"><a class="nav-link" href="#events">Events</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item ms-lg-2">
+          <a class="nav-link btn-apply" href="#">Apply Now</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <!-- Text -->
+      <div class="col-lg-6 hero-content">
+        <div class="hero-badge">
+          <i class="bi bi-award me-1"></i> Est. 1999 &nbsp;·&nbsp; Ministry of Science &amp; Technology
+        </div>
+        <h1>
+          Shape the Future<br>with <em>Engineering</em><br>&amp; Technology
+        </h1>
+        <p class="lead mt-3">
+          Polytechnic University Maubin offers world-class engineering and technology education, nurturing innovators who drive Myanmar's development.
+        </p>
+        <div class="hero-cta d-flex flex-wrap gap-3 mt-4">
+          <a href="#" class="btn-primary-gold">Explore Programs <i class="bi bi-arrow-right ms-1"></i></a>
+          <a href="#about" class="btn-outline-white">Learn More</a>
+        </div>
+
+        <!-- Stats -->
+        <div class="hero-stats d-flex flex-wrap gap-4 align-items-center">
+          <div class="text-center">
+            <div class="stat-val">3,500+</div>
+            <div class="stat-lbl">Students</div>
+          </div>
+          <div class="divider"></div>
+          <div class="text-center">
+            <div class="stat-val">180+</div>
+            <div class="stat-lbl">Faculty</div>
+          </div>
+          <div class="divider"></div>
+          <div class="text-center">
+            <div class="stat-val">6</div>
+            <div class="stat-lbl">Departments</div>
+          </div>
+          <div class="divider"></div>
+          <div class="text-center">
+            <div class="stat-val">25+</div>
+            <div class="stat-lbl">Years</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Image card -->
+      <div class="col-lg-6 hero-img-wrap">
+        <div class="hero-img-card">
+          <div style="height:320px;background:linear-gradient(160deg,#1a3a60,#2c4a72);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;">
+            <i class="bi bi-building" style="font-size:5rem;color:rgba(255,255,255,.2);"></i>
+            <div style="text-align:center;padding:0 2rem;">
+              <p style="color:rgba(255,255,255,.6);font-size:.85rem;margin:0;">Polytechnic University Maubin Campus</p>
+              <p style="color:var(--gold-lt);font-size:1.1rem;font-family:'Playfair Display',serif;margin:.4rem 0 0;">Maubin, Ayeyarwady Region</p>
+            </div>
+          </div>
+          <div class="hero-img-footer d-flex align-items-center gap-3">
+            <i class="bi bi-geo-alt-fill" style="color:var(--gold-lt);font-size:1.3rem;"></i>
+            <p>Located in the heart of the Ayeyarwady Delta, serving students across Myanmar.</p>
+          </div>
+        </div>
+
+        <!-- floating chips -->
+        <div style="position:absolute;top:20px;left:-16px;background:var(--gold);color:#fff;border-radius:6px;padding:.55rem 1rem;font-size:.8rem;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25);">
+          <i class="bi bi-mortarboard-fill me-1"></i> Academic Year 2024–25
+        </div>
+        <div style="position:absolute;bottom:70px;left:-20px;background:#fff;border-radius:6px;padding:.6rem 1rem;font-size:.8rem;font-weight:700;color:var(--navy);box-shadow:0 6px 20px rgba(0,0,0,.2);">
+          <i class="bi bi-patch-check-fill me-1" style="color:var(--gold);"></i> Govt. Accredited
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ TICKER ══════════════ -->
+<div class="ticker-bar">
+  <div class="container-fluid d-flex align-items-center gap-3">
+    <div class="ticker-label"><i class="bi bi-megaphone-fill me-1"></i> Announcements</div>
+    <div style="overflow:hidden;flex:1;">
+      <div class="ticker-track">
+        <span>🎓 Admission Applications for 2025–26 Academic Year are now open — Apply before 30 July 2025</span>
+        <span>📢 Annual Engineering Expo 2025 — Registration deadline: 15 August 2025</span>
+        <span>🏆 PUM students win gold at National Robotics Competition 2025</span>
+        <span>📅 First Semester Examinations: 10–25 November 2025</span>
+        <span>🔬 New Mechatronics Laboratory inaugurated — open for student use</span>
+        <span>🎓 Admission Applications for 2025–26 Academic Year are now open — Apply before 30 July 2025</span>
+        <span>📢 Annual Engineering Expo 2025 — Registration deadline: 15 August 2025</span>
+        <span>🏆 PUM students win gold at National Robotics Competition 2025</span>
+        <span>📅 First Semester Examinations: 10–25 November 2025</span>
+        <span>🔬 New Mechatronics Laboratory inaugurated — open for student use</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ ABOUT ══════════════ -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <div class="about-img-wrap">
+          <div style="height:420px;background:linear-gradient(145deg,var(--navy),var(--mid));border-radius:8px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.5rem;box-shadow:0 16px 48px rgba(0,0,0,.15);">
+            <i class="bi bi-building-fill" style="font-size:6rem;color:rgba(255,255,255,.15);"></i>
+            <div style="text-align:center;color:rgba(255,255,255,.7);font-size:.9rem;">PUM Campus Building</div>
+          </div>
+          <div class="about-badge">
+            <div class="num">25+</div>
+            <div class="lbl">Years of<br>Excellence</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 ps-lg-5" style="padding-top:2rem;">
+        <div class="section-label mb-2">About Us</div>
+        <h2 class="section-title mb-3">
+          <span class="underline-gold">Empowering Engineers</span><br>for a Better Myanmar
+        </h2>
+        <p class="text-muted mb-4" style="line-height:1.8;font-size:.96rem;">
+          Polytechnic University Maubin (PUM), established in 1999 under the Ministry of Science and Technology, is a leading technical university in the Ayeyarwady Region. We are committed to producing skilled engineers and technologists who contribute meaningfully to national development.
+        </p>
+
+        <div class="about-feat-item">
+          <div class="about-feat-icon"><i class="bi bi-trophy-fill"></i></div>
+          <div>
+            <h6 class="fw-bold mb-1" style="color:var(--navy);">Academic Excellence</h6>
+            <p class="text-muted mb-0" style="font-size:.88rem;">Rigorous curriculum aligned with international engineering standards, delivered by experienced faculty.</p>
+          </div>
+        </div>
+        <div class="about-feat-item">
+          <div class="about-feat-icon"><i class="bi bi-cpu-fill"></i></div>
+          <div>
+            <h6 class="fw-bold mb-1" style="color:var(--navy);">Modern Laboratories</h6>
+            <p class="text-muted mb-0" style="font-size:.88rem;">State-of-the-art labs in electronics, computing, mechanical, chemical, and civil engineering.</p>
+          </div>
+        </div>
+        <div class="about-feat-item">
+          <div class="about-feat-icon"><i class="bi bi-people-fill"></i></div>
+          <div>
+            <h6 class="fw-bold mb-1" style="color:var(--navy);">Industry Partnerships</h6>
+            <p class="text-muted mb-0" style="font-size:.88rem;">Strong ties with Myanmar's leading engineering firms, offering students real-world internship opportunities.</p>
+          </div>
+        </div>
+        <div class="about-feat-item">
+          <div class="about-feat-icon"><i class="bi bi-globe-asia-australia"></i></div>
+          <div>
+            <h6 class="fw-bold mb-1" style="color:var(--navy);">International Collaborations</h6>
+            <p class="text-muted mb-0" style="font-size:.88rem;">Exchange programs and research collaborations with universities across Asia.</p>
+          </div>
+        </div>
+
+        <a href="#" class="btn btn-sm mt-2 fw-bold" style="background:var(--navy);color:#fff;padding:.6rem 1.6rem;border-radius:4px;">
+          Read Our Full Story <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ PROGRAMS ══════════════ -->
+<section class="programs-section" id="programs">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-label mb-2">Academic Programs</div>
+      <h2 class="section-title"><span class="underline-gold">Our Departments</span></h2>
+      <p class="text-muted mt-3 mx-auto" style="max-width:560px;font-size:.95rem;">Six world-class engineering departments offering Bachelor's and Master's degrees.</p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Program cards -->
+      <div class="col-md-6 col-lg-4">
+        <div class="prog-card">
+          <div class="prog-card-img" style="background:linear-gradient(135deg,#e8f4fd,#c8e6f7);">🏗️</div>
+          <div class="prog-card-body">
+            <h5>Civil Engineering</h5>
+            <p>Structural design, infrastructure, geotechnics, water resources, and transportation engineering.</p>
+            <a href="#" class="prog-link">Explore Program <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="prog-card">
+          <div class="prog-card-img" style="background:linear-gradient(135deg,#fff8e1,#ffe082);">⚡</div>
+          <div class="prog-card-body">
+            <h5>Electrical Engineering</h5>
+            <p>Power systems, renewable energy, electrical machines, and control systems engineering.</p>
+            <a href="#" class="prog-link">Explore Program <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="prog-card">
+          <div class="prog-card-img" style="background:linear-gradient(135deg,#fce4ec,#f8bbd0);">⚙️</div>
+          <div class="prog-card-body">
+            <h5>Mechanical Engineering</h5>
+            <p>Thermodynamics, manufacturing, mechatronics, HVAC, and automotive engineering.</p>
+            <a href="#" class="prog-link">Explore Program <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="prog-card">
+          <div class="prog-card-img" style="background:linear-gradient(135deg,#e8f5e9,#c8e6c9);">📡</div>
+          <div class="prog-card-body">
+            <h5>Electronic Engineering</h5>
+            <p>Telecommunications, embedded systems, digital electronics, and signal processing.</p>
+            <a href="#" class="prog-link">Explore Program <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="prog-card">
+          <div class="prog-card-img" style="background:linear-gradient(135deg,#ede7f6,#d1c4e9);">💻</div>
+          <div class="prog-card-body">
+            <h5>Information Technology</h5>
+            <p>Software engineering, networking, AI, cybersecurity, and database management.</p>
+            <a href="#" class="prog-link">Explore Program <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="prog-card">
+          <div class="prog-card-img" style="background:linear-gradient(135deg,#e3f2fd,#bbdefb);">🧪</div>
+          <div class="prog-card-body">
+            <h5>Chemical Engineering</h5>
+            <p>Process engineering, industrial chemistry, material science, and environmental engineering.</p>
+            <a href="#" class="prog-link">Explore Program <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-4">
+      <a href="#" class="btn fw-bold" style="background:var(--navy);color:#fff;padding:.7rem 2rem;border-radius:4px;">
+        View All Programs <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ NEWS & EVENTS ══════════════ -->
+<section class="news-section" id="news">
+  <div class="container">
+
+    <!-- News -->
+    <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-2">
+      <div>
+        <div class="section-label mb-1">Latest Updates</div>
+        <h2 class="section-title mb-0"><span class="underline-gold">News &amp; Notices</span></h2>
+      </div>
+      <a href="#" class="fw-bold text-decoration-none" style="color:var(--gold);font-size:.9rem;">View All <i class="bi bi-arrow-right"></i></a>
+    </div>
+
+    <div class="row g-4 mb-5">
+      <div class="col-md-6 col-lg-4">
+        <div class="news-card">
+          <div class="news-card-img" style="background:linear-gradient(135deg,#0b1e3d,#2c4a72);">🏆</div>
+          <div class="news-body">
+            <div class="news-date">June 2, 2025</div>
+            <h6>PUM Team Wins National Robotics Championship</h6>
+            <p>Our engineering students claimed first place at the Myanmar National Robotics Competition held in Yangon, beating 42 other universities.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="news-card">
+          <div class="news-card-img" style="background:linear-gradient(135deg,#c9922a,#e8b44a);">🔬</div>
+          <div class="news-body">
+            <div class="news-date">May 20, 2025</div>
+            <h6>New Smart Materials Research Lab Opens</h6>
+            <p>PUM inaugurates a state-of-the-art research facility focused on smart materials and nanotechnology for industrial applications.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="news-card">
+          <div class="news-card-img" style="background:linear-gradient(135deg,#2c4a72,#1a3a60);">🤝</div>
+          <div class="news-body">
+            <div class="news-date">May 10, 2025</div>
+            <h6>MOU Signed with Thai University Partner</h6>
+            <p>PUM strengthens international ties with the signing of a cooperative agreement enabling student exchange and joint research.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Events -->
+    <div id="events" class="row g-5 mt-2">
+      <div class="col-lg-6">
+        <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-2">
+          <div>
+            <div class="section-label mb-1">Calendar</div>
+            <h2 class="section-title mb-0"><span class="underline-gold">Upcoming Events</span></h2>
+          </div>
+          <a href="#" class="fw-bold text-decoration-none" style="color:var(--gold);font-size:.9rem;">Full Calendar <i class="bi bi-arrow-right"></i></a>
+        </div>
+
+        <div class="event-item">
+          <div class="event-date-box"><div class="day">15</div><div class="mon">Aug</div></div>
+          <div class="event-info">
+            <h6>Annual Engineering Expo 2025</h6>
+            <p>Student project showcase and industry fair open to all departments.</p>
+            <span class="badge-loc"><i class="bi bi-geo-alt me-1"></i>Main Auditorium, PUM Campus</span>
+          </div>
+        </div>
+        <div class="event-item">
+          <div class="event-date-box"><div class="day">22</div><div class="mon">Aug</div></div>
+          <div class="event-info">
+            <h6>Guest Lecture: Smart Grid Technologies</h6>
+            <p>Delivered by Dr. Thida Aye, Senior Engineer at Myanmar Electricity Supply Enterprise.</p>
+            <span class="badge-loc"><i class="bi bi-geo-alt me-1"></i>Lecture Hall B</span>
+          </div>
+        </div>
+        <div class="event-item">
+          <div class="event-date-box" style="background:var(--gold);"><div class="day">01</div><div class="mon">Sep</div></div>
+          <div class="event-info">
+            <h6>New Student Orientation Week</h6>
+            <p>Welcome program for all new undergraduate students across all six departments.</p>
+            <span class="badge-loc"><i class="bi bi-geo-alt me-1"></i>University Ground</span>
+          </div>
+        </div>
+        <div class="event-item">
+          <div class="event-date-box"><div class="day">10</div><div class="mon">Nov</div></div>
+          <div class="event-info">
+            <h6>First Semester Examinations Begin</h6>
+            <p>Examination period for all undergraduate and postgraduate students.</p>
+            <span class="badge-loc"><i class="bi bi-geo-alt me-1"></i>Examination Halls</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Links sidebar -->
+      <div class="col-lg-6">
+        <div class="section-label mb-2">Quick Access</div>
+        <h2 class="section-title mb-4"><span class="underline-gold">Student Services</span></h2>
+        <div class="row g-3">
+          <div class="col-6">
+            <a href="#" class="text-decoration-none d-block text-center p-3 rounded" style="background:#fff;border:1px solid #e0e8f2;transition:all .2s;" onmouseover="this.style.background='var(--navy)';this.style.color='#fff';" onmouseout="this.style.background='#fff';this.style.color='';">
+              <i class="bi bi-calendar-check" style="font-size:1.6rem;color:var(--gold);"></i>
+              <p class="mb-0 mt-2 fw-600" style="font-size:.87rem;color:inherit;">Academic Calendar</p>
+            </a>
+          </div>
+          <div class="col-6">
+            <a href="#" class="text-decoration-none d-block text-center p-3 rounded" style="background:#fff;border:1px solid #e0e8f2;transition:all .2s;" onmouseover="this.style.background='var(--navy)';this.style.color='#fff';" onmouseout="this.style.background='#fff';this.style.color='';">
+              <i class="bi bi-file-earmark-text" style="font-size:1.6rem;color:var(--gold);"></i>
+              <p class="mb-0 mt-2 fw-600" style="font-size:.87rem;color:inherit;">Exam Results</p>
+            </a>
+          </div>
+          <div class="col-6">
+            <a href="#" class="text-decoration-none d-block text-center p-3 rounded" style="background:#fff;border:1px solid #e0e8f2;transition:all .2s;" onmouseover="this.style.background='var(--navy)';this.style.color='#fff';" onmouseout="this.style.background='#fff';this.style.color='';">
+              <i class="bi bi-book" style="font-size:1.6rem;color:var(--gold);"></i>
+              <p class="mb-0 mt-2 fw-600" style="font-size:.87rem;color:inherit;">E-Library</p>
+            </a>
+          </div>
+          <div class="col-6">
+            <a href="#" class="text-decoration-none d-block text-center p-3 rounded" style="background:#fff;border:1px solid #e0e8f2;transition:all .2s;" onmouseover="this.style.background='var(--navy)';this.style.color='#fff';" onmouseout="this.style.background='#fff';this.style.color='';">
+              <i class="bi bi-house-door" style="font-size:1.6rem;color:var(--gold);"></i>
+              <p class="mb-0 mt-2 fw-600" style="font-size:.87rem;color:inherit;">Hostel Booking</p>
+            </a>
+          </div>
+          <div class="col-6">
+            <a href="#" class="text-decoration-none d-block text-center p-3 rounded" style="background:#fff;border:1px solid #e0e8f2;transition:all .2s;" onmouseover="this.style.background='var(--navy)';this.style.color='#fff';" onmouseout="this.style.background='#fff';this.style.color='';">
+              <i class="bi bi-mortarboard" style="font-size:1.6rem;color:var(--gold);"></i>
+              <p class="mb-0 mt-2 fw-600" style="font-size:.87rem;color:inherit;">Scholarships</p>
+            </a>
+          </div>
+          <div class="col-6">
+            <a href="#" class="text-decoration-none d-block text-center p-3 rounded" style="background:#fff;border:1px solid #e0e8f2;transition:all .2s;" onmouseover="this.style.background='var(--navy)';this.style.color='#fff';" onmouseout="this.style.background='#fff';this.style.color='';">
+              <i class="bi bi-briefcase" style="font-size:1.6rem;color:var(--gold);"></i>
+              <p class="mb-0 mt-2 fw-600" style="font-size:.87rem;color:inherit;">Career Centre</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CTA BANNER ══════════════ -->
+<section class="cta-banner">
+  <div class="container text-center position-relative" style="z-index:2;">
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <div class="section-label mb-3" style="color:var(--gold-lt);">Admissions 2025–26</div>
+        <h2 class="mb-3">Ready to Begin Your Engineering Journey?</h2>
+        <p class="mb-4">Applications are now open. Join thousands of graduates who are shaping Myanmar's infrastructure and technology landscape.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a href="#" class="btn-gold-solid btn">Apply Now <i class="bi bi-arrow-right ms-1"></i></a>
+          <a href="#" class="btn-outline-wh btn">Download Prospectus</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CONTACT ══════════════ -->
+<section id="contact" style="padding:5rem 0;">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <div class="section-label mb-2">Get In Touch</div>
+        <h2 class="section-title mb-4"><span class="underline-gold">Contact Us</span></h2>
+        <div class="d-flex gap-3 mb-3 align-items-start">
+          <div style="width:44px;height:44px;background:var(--navy);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <i class="bi bi-geo-alt-fill text-white"></i>
+          </div>
+          <div>
+            <h6 class="fw-bold mb-1" style="color:var(--navy);">Address</h6>
+            <p class="text-muted mb-0" style="font-size:.87rem;">Polytechnic University Maubin<br>Maubin Township, Ayeyarwady Region, Myanmar</p>
+          </div>
+        </div>
+        <div class="d-flex gap-3 mb-3 align-items-start">
+          <div style="width:44px;height:44px;background:var(--navy);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <i class="bi bi-telephone-fill text-white"></i>
+          </div>
+          <div>
+            <h6 class="fw-bold mb-1" style="color:var(--navy);">Phone</h6>
+            <p class="text-muted mb-0" style="font-size:.87rem;">+95 44 123 4567<br>+95 44 765 4321</p>
+          </div>
+        </div>
+        <div class="d-flex gap-3 mb-3 align-items-start">
+          <div style="width:44px;height:44px;background:var(--navy);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <i class="bi bi-envelope-fill text-white"></i>
+          </div>
+          <div>
+            <h6 class="fw-bold mb-1" style="color:var(--navy);">Email</h6>
+            <p class="text-muted mb-0" style="font-size:.87rem;">info@pum.edu.mm<br>admissions@pum.edu.mm</p>
+          </div>
+        </div>
+        <div class="d-flex gap-3 mb-3 align-items-start">
+          <div style="width:44px;height:44px;background:var(--navy);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <i class="bi bi-clock-fill text-white"></i>
+          </div>
+          <div>
+            <h6 class="fw-bold mb-1" style="color:var(--navy);">Office Hours</h6>
+            <p class="text-muted mb-0" style="font-size:.87rem;">Mon – Fri: 8:00 AM – 4:30 PM<br>Sat: 8:00 AM – 12:00 PM</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div style="background:#f8f4ee;border-radius:12px;padding:2.2rem;">
+          <h5 class="fw-bold mb-4" style="color:var(--navy);">Send Us a Message</h5>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label fw-600" style="font-size:.85rem;color:var(--navy);">Full Name</label>
+              <input type="text" class="form-control" placeholder="Your full name" style="border-radius:6px;font-size:.9rem;" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-600" style="font-size:.85rem;color:var(--navy);">Email Address</label>
+              <input type="email" class="form-control" placeholder="your@email.com" style="border-radius:6px;font-size:.9rem;" />
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-600" style="font-size:.85rem;color:var(--navy);">Subject</label>
+              <input type="text" class="form-control" placeholder="How can we help you?" style="border-radius:6px;font-size:.9rem;" />
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-600" style="font-size:.85rem;color:var(--navy);">Message</label>
+              <textarea class="form-control" rows="4" placeholder="Write your message here..." style="border-radius:6px;font-size:.9rem;resize:none;"></textarea>
+            </div>
+            <div class="col-12">
+              <button class="btn w-100 fw-bold py-2" style="background:var(--navy);color:#fff;border-radius:6px;">
+                Send Message <i class="bi bi-send ms-1"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand mb-3">Polytechnic University<br>Maubin</div>
+        <p style="font-size:.87rem;line-height:1.7;color:rgba(255,255,255,.6);">
+          A premier technical university in the Ayeyarwady Region, dedicated to excellence in engineering and technology education since 1999.
+        </p>
+        <div class="footer-social mt-3">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-twitter-x"></i></a>
+          <a href="#"><i class="bi bi-youtube"></i></a>
+          <a href="#"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Academics</h5>
+        <a href="#">Civil Engineering</a>
+        <a href="#">Electrical Eng.</a>
+        <a href="#">Mechanical Eng.</a>
+        <a href="#">Electronic Eng.</a>
+        <a href="#">IT Department</a>
+        <a href="#">Chemical Eng.</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Student Life</h5>
+        <a href="#">Student Portal</a>
+        <a href="#">E-Library</a>
+        <a href="#">Hostel</a>
+        <a href="#">Sports &amp; Clubs</a>
+        <a href="#">Career Centre</a>
+        <a href="#">Scholarships</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>University</h5>
+        <a href="#">About PUM</a>
+        <a href="#">Administration</a>
+        <a href="#">Research</a>
+        <a href="#">Publications</a>
+        <a href="#">News &amp; Events</a>
+        <a href="#">Gallery</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Admissions</h5>
+        <a href="#">How to Apply</a>
+        <a href="#">Requirements</a>
+        <a href="#">Tuition &amp; Fees</a>
+        <a href="#">Scholarships</a>
+        <a href="#">Prospectus</a>
+        <a href="#">Contact Us</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
+      <p>© 2025 Polytechnic University Maubin. All rights reserved.</p>
+      <p>Under the Ministry of Science and Technology, Myanmar</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="backTop" title="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Back to top
+  const btn = document.getElementById('backTop');
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('show', window.scrollY > 400);
+  });
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // Navbar active link highlight
+  const links = document.querySelectorAll('.nav-link');
+  links.forEach(l => {
+    l.addEventListener('click', () => {
+      links.forEach(x => x.classList.remove('active'));
+      l.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
